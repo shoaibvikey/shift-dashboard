@@ -967,14 +967,14 @@
 
                 const firstDay = new Date(`${sortedDates[0]}T00:00:00`).getDay();
                 let hotoCalendarCells = '';
-                for (let i = 0; i < firstDay; i++) hotoCalendarCells += '<div class="min-h-[150px] bg-slate-50"></div>';
+                for (let i = 0; i < firstDay; i++) hotoCalendarCells += '<div class="min-h-[75px] bg-slate-50"></div>';
 
                 for (const date of sortedDates) {
                     const dateObj = new Date(`${date}T00:00:00`);
                     const assignedForDay = hotoSchedule.get(date) || new Map();
                     hotoCalendarCells += `
-                        <article class="min-h-[150px] bg-white p-2 ${date === currentDate ? 'ring-2 ring-inset ring-blue-400' : ''}">
-                            <div class="mb-2 flex items-center justify-between">
+                        <article class="min-h-[75px] bg-white p-1.5 ${date === currentDate ? 'ring-2 ring-inset ring-blue-400' : ''}">
+                            <div class="mb-1 flex items-center justify-between">
                                 <span class="text-sm font-bold ${date === currentDate ? 'text-blue-700' : 'text-slate-700'}">${dateObj.getDate()}</span>
                                 <span class="text-[10px] font-medium text-slate-500">${dateObj.toLocaleDateString('en-US', { weekday: 'short' })}</span>
                             </div>
@@ -986,7 +986,7 @@
                 }
 
                 const lastDay = new Date(`${sortedDates[sortedDates.length - 1]}T00:00:00`).getDay();
-                for (let i = lastDay; i < 6; i++) hotoCalendarCells += '<div class="min-h-[150px] bg-slate-50"></div>';
+                for (let i = lastDay; i < 6; i++) hotoCalendarCells += '<div class="min-h-[75px] bg-slate-50"></div>';
 
                 const selectedShiftStyle = shiftStyles[activeHotoShift] || defaultStyle;
                 const selectedShiftMembers = activeHotoShift
