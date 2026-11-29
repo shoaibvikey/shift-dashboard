@@ -775,7 +775,7 @@
                                 ${monthlyViewMode === 'shiftwise' && activeShift ? `<span class="inline-flex items-center gap-1 rounded-lg ${activeShiftStyle.bg} px-2 py-1 text-sm font-semibold ${activeShiftStyle.text}">${activeShiftStyle.icon} ${getShiftDisplayName(activeShift)}</span>` : ''}
                                 ${monthlyViewMode === 'hoto' && activeHotoShift ? `<span class="inline-flex items-center gap-1 rounded-lg ${activeHotoStyle.bg} px-2 py-1 text-sm font-semibold ${activeHotoStyle.text}">${activeHotoStyle.icon} ${getShiftDisplayName(activeHotoShift)}</span>` : ''}
                             </h2>
-                            <p class="mt-1 text-sm text-slate-500">${monthlyViewMode === 'person' ? `Individual schedule for ${selectedUser}.` : monthlyViewMode === 'shiftwise' ? `${activeShiftMembers.length} members in this shift. Your selected member is highlighted.` : activeHotoShift ? `HOTO owner for ${getShiftDisplayName(activeHotoShift)}. WFO and WFH count as available.` : 'No working shifts are available this month.'}</p>
+                            <p class="mt-1 text-sm text-slate-500">${monthlyViewMode === 'person' ? `Individual schedule for ${selectedUser}.` : monthlyViewMode === 'shiftwise' ? `${activeShiftMembers.length} members in this shift. Your selected member is highlighted.` : activeHotoShift ? `HOTO owner for ${getShiftDisplayName(activeHotoShift)}.` : 'No working shifts are available this month.'}</p>
                         </div>
                         <div class="flex w-full shrink-0 flex-wrap items-center gap-2 md:w-auto">
                             ${monthlyViewMode === 'shiftwise' ? `
@@ -955,12 +955,12 @@
 
                 const renderHotoAssignment = (shift, assignee, compact = false) => {
                     const style = shiftStyles[shift] || defaultStyle;
-                    const cardStyle = compact
-                        ? `rounded-md ${style.bg} px-2 py-1.5`
-                        : `rounded-lg border ${style.border} ${style.bg} px-2 py-1`;
+                    const nameStyle = compact
+                        ? `block rounded-md ${style.bg} px-2 py-1.5 text-xs`
+                        : 'block text-[11px] leading-tight';
                     return `
-                        <div class="${cardStyle}" title="${assignee ? assignee.name : 'No engineer scheduled'}">
-                            <span class="block whitespace-normal break-words text-[11px] leading-tight font-semibold ${style.text}">${assignee ? assignee.name : 'No engineer scheduled'}</span>
+                        <div title="${assignee ? assignee.name : 'No engineer scheduled'}">
+                            <span class="${nameStyle} whitespace-normal break-words font-semibold ${style.text}">${assignee ? assignee.name : 'No engineer scheduled'}</span>
                         </div>
                     `;
                 };
@@ -973,7 +973,7 @@
                     const dateObj = new Date(`${date}T00:00:00`);
                     const assignedForDay = hotoSchedule.get(date) || new Map();
                     hotoCalendarCells += `
-                        <article class="min-h-[75px] bg-white p-1.5 ${date === currentDate ? 'ring-2 ring-inset ring-blue-400' : ''}">
+                        <article class="min-h-[75px] ${activeHotoStyle.bg} p-1.5 ${date === currentDate ? 'ring-2 ring-inset ring-blue-400' : ''}">
                             <div class="mb-1 flex items-center justify-between">
                                 <span class="text-sm font-bold ${date === currentDate ? 'text-blue-700' : 'text-slate-700'}">${dateObj.getDate()}</span>
                                 <span class="text-[10px] font-medium text-slate-500">${dateObj.toLocaleDateString('en-US', { weekday: 'short' })}</span>
@@ -1026,7 +1026,7 @@
                     </div>
                 `;
 
-                contentDiv.innerHTML = `${monthlyHeader}<div class="border-t border-slate-200 px-5 py-3 text-sm text-slate-500">One HOTO owner is assigned on each date when an engineer is rostered to this shift. WFO and WFH both count as available.</div>${desktopHotoCalendar}${mobileHotoSchedule}${hotoWorkloadSummary}</section>`;
+                contentDiv.innerHTML = `${monthlyHeader}${desktopHotoCalendar}${mobileHotoSchedule}${hotoWorkloadSummary}</section>`;
                 return;
             }
 
