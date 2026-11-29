@@ -518,7 +518,7 @@
         }
 
         function setMonthlyMode(mode) {
-            monthlyViewMode = mode === 'shiftwise' ? 'shiftwise' : 'person';
+            monthlyViewMode = ['person', 'shiftwise', 'hoto'].includes(mode) ? mode : 'person';
             renderMonthlyView();
         }
 
@@ -742,7 +742,7 @@
                     : (availableShiftGroups[0]?.[0] || null));
             const activeShiftMembers = team.filter(member => member.baseShift === activeShift);
             const activeShiftStyle = shiftStyles[activeShift] || defaultStyle;
-            const headerShift = monthlyViewMode === 'person' ? memberBaseShift : activeShift;
+            const headerShift = monthlyViewMode === 'person' ? memberBaseShift : monthlyViewMode === 'shiftwise' ? activeShift : null;
             const headerShiftStyle = shiftStyles[headerShift];
             const monthlyHeaderColorClass = shiftOrder.includes(headerShift) && headerShiftStyle
                 ? `${headerShiftStyle.bg} ${headerShiftStyle.border}`
@@ -756,7 +756,7 @@
                                 ${monthlyViewMode === 'person' && memberBaseShift && memberBaseShift !== 'Other' ? `<span class="inline-flex items-center gap-1 rounded-lg ${memberBaseShiftStyle.bg} px-2 py-1 text-sm font-semibold ${memberBaseShiftStyle.text}">${memberBaseShiftStyle.icon} ${getShiftDisplayName(memberBaseShift)}</span>` : ''}
                                 ${monthlyViewMode === 'shiftwise' && activeShift ? `<span class="inline-flex items-center gap-1 rounded-lg ${activeShiftStyle.bg} px-2 py-1 text-sm font-semibold ${activeShiftStyle.text}">${activeShiftStyle.icon} ${getShiftDisplayName(activeShift)}</span>` : ''}
                             </h2>
-                            <p class="mt-1 text-sm text-slate-500">${monthlyViewMode === 'person' ? `Individual schedule for ${selectedUser}.` : `${activeShiftMembers.length} members in this shift. Your selected member is highlighted.`}</p>
+                            <p class="mt-1 text-sm text-slate-500">${monthlyViewMode === 'person' ? `Individual schedule for ${selectedUser}.` : monthlyViewMode === 'shiftwise' ? `${activeShiftMembers.length} members in this shift. Your selected member is highlighted.` : 'One HOTO engineer is assigned per active shift each day. WFO and WFH both count as available.'}</p>
                         </div>
                         <div class="flex w-full shrink-0 flex-wrap items-center gap-2 md:w-auto">
                             ${monthlyViewMode === 'shiftwise' ? `
@@ -773,6 +773,7 @@
                             <div class="inline-flex rounded-lg bg-slate-200 p-1" role="group" aria-label="Monthly roster view">
                                 <button type="button" onclick="setMonthlyMode('person')" aria-pressed="${monthlyViewMode === 'person'}" class="rounded-md px-3 py-1.5 text-sm font-semibold transition-all ${monthlyViewMode === 'person' ? 'bg-white text-slate-800 shadow' : 'text-slate-500 hover:text-slate-700'}">Single person</button>
                                 <button type="button" onclick="setMonthlyMode('shiftwise')" aria-pressed="${monthlyViewMode === 'shiftwise'}" class="rounded-md px-3 py-1.5 text-sm font-semibold transition-all ${monthlyViewMode === 'shiftwise' ? 'bg-white text-slate-800 shadow' : 'text-slate-500 hover:text-slate-700'}">Shiftwise</button>
+                                <button type="button" onclick="setMonthlyMode('hoto')" aria-pressed="${monthlyViewMode === 'hoto'}" class="rounded-md px-3 py-1.5 text-sm font-semibold transition-all ${monthlyViewMode === 'hoto' ? 'bg-white text-slate-800 shadow' : 'text-slate-500 hover:text-slate-700'}">HOTO</button>
                             </div>
                         </div>
                     </header>
@@ -869,6 +870,153 @@
                 `;
 
                 contentDiv.innerHTML = `${monthlyHeader}${personCalendar}${monthlyStatusSummary}</section>`;
+                return;
+            }
+
+            if (monthlyViewMode === 'hoto') {
+                const hotoShifts = shiftOrder.filter(shift => sortedDates.some(date =>
+                    Array.from((assignmentsByDate.get(date) || new Map()).values()).some(assignment => assignment.shift === shift)
+                ));
+                const hotoCounts = new Map(team.map(member => [member.key, 0]));
+                const hotoCountsByShift = new Map(hotoShifts.map(shift => [shift, new Map(team.map(member => [member.key, 0]))]));
+                const previousAssigneeByShift = new Map();
+                const hotoSchedule = new Map();
+
+                sortedDates.forEach((date, dateIndex) => {
+                    const assignments = assignmentsByDate.get(date) || new Map();
+                    const dayAssignments = new Map();
+
+                    hotoShifts.forEach(shift => {
+                        const eligible = Array.from(assignments.entries()).flatMap(([key, assignment]) => {
+                            const member = teamByKey.get(key);
+                            if (!member || assignment.shift !== shift) return [];
+                            return [{ ...member, ...assignment, city: assignment.city || member.city, location: getAssignmentLocation(assignment) }];
+                        }).sort((a, b) => a.name.localeCompare(b.name));
+
+                        if (!eligible.length) {
+                            dayAssignments.set(shift, null);
+                            return;
+                        }
+
+                        const shiftCounts = hotoCountsByShift.get(shift);
+                        const lowestTotal = Math.min(...eligible.map(member => hotoCounts.get(member.key) || 0));
+                        let candidates = eligible.filter(member => (hotoCounts.get(member.key) || 0) === lowestTotal);
+                        const lowestShiftTotal = Math.min(...candidates.map(member => shiftCounts.get(member.key) || 0));
+                        candidates = candidates.filter(member => (shiftCounts.get(member.key) || 0) === lowestShiftTotal);
+
+                        const previousAssignee = previousAssigneeByShift.get(shift);
+                        if (candidates.length > 1 && previousAssignee) {
+                            const alternatives = candidates.filter(member => member.key !== previousAssignee);
+                            if (alternatives.length) candidates = alternatives;
+                        }
+
+                        const rotation = (dateIndex + shiftOrder.indexOf(shift)) % eligible.length;
+                        const assignee = candidates.sort((a, b) => {
+                            const aRank = (eligible.findIndex(member => member.key === a.key) - rotation + eligible.length) % eligible.length;
+                            const bRank = (eligible.findIndex(member => member.key === b.key) - rotation + eligible.length) % eligible.length;
+                            return aRank - bRank || a.name.localeCompare(b.name);
+                        })[0];
+
+                        dayAssignments.set(shift, assignee);
+                        hotoCounts.set(assignee.key, (hotoCounts.get(assignee.key) || 0) + 1);
+                        shiftCounts.set(assignee.key, (shiftCounts.get(assignee.key) || 0) + 1);
+                        previousAssigneeByShift.set(shift, assignee.key);
+                    });
+
+                    hotoSchedule.set(date, dayAssignments);
+                });
+
+                const renderHotoAssignment = (shift, assignee, compact = false) => {
+                    const style = shiftStyles[shift] || defaultStyle;
+                    const shiftName = shiftNameLabels[shift] || getShiftLabel(shift);
+                    const time = shift.replace(' IST', '');
+                    return `
+                        <div class="${compact ? 'flex items-center gap-2' : 'rounded-lg border p-2'} ${compact ? '' : `${style.bg} ${style.border}`}" title="${assignee ? `${assignee.name} · ${shift} · ${assignee.location || 'location not listed'}` : `No engineer scheduled for ${shift}`} ">
+                            <span class="shrink-0 rounded-md px-1.5 py-1 text-[10px] font-bold ${style.bg} ${style.text}" title="${shift}">${style.icon}</span>
+                            <div class="min-w-0 flex-1 ${compact ? '' : 'mt-1'}">
+                                <div class="truncate text-[10px] font-semibold ${style.text}">${shiftName}${compact ? '' : ` · ${time}`}</div>
+                                <div class="truncate text-xs font-semibold text-slate-800">${assignee ? assignee.name : 'No engineer scheduled'}</div>
+                                ${assignee?.location ? `<div class="text-[10px] font-medium text-slate-500">${assignee.city ? `${assignee.city} · ` : ''}${assignee.location}</div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                };
+
+                const firstDay = new Date(`${sortedDates[0]}T00:00:00`).getDay();
+                let hotoCalendarCells = '';
+                for (let i = 0; i < firstDay; i++) hotoCalendarCells += '<div class="min-h-[150px] bg-slate-50"></div>';
+
+                for (const date of sortedDates) {
+                    const dateObj = new Date(`${date}T00:00:00`);
+                    const assignedForDay = hotoSchedule.get(date) || new Map();
+                    hotoCalendarCells += `
+                        <article class="min-h-[150px] bg-white p-2 ${date === currentDate ? 'ring-2 ring-inset ring-blue-400' : ''}">
+                            <div class="mb-2 flex items-center justify-between">
+                                <span class="text-sm font-bold ${date === currentDate ? 'text-blue-700' : 'text-slate-700'}">${dateObj.getDate()}</span>
+                                <span class="text-[10px] font-medium text-slate-500">${dateObj.toLocaleDateString('en-US', { weekday: 'short' })}</span>
+                            </div>
+                            <div class="space-y-1.5">
+                                ${hotoShifts.map(shift => renderHotoAssignment(shift, assignedForDay.get(shift))).join('')}
+                            </div>
+                        </article>
+                    `;
+                }
+
+                const lastDay = new Date(`${sortedDates[sortedDates.length - 1]}T00:00:00`).getDay();
+                for (let i = lastDay; i < 6; i++) hotoCalendarCells += '<div class="min-h-[150px] bg-slate-50"></div>';
+
+                const hotoWorkloadSummary = `
+                    <section class="border-t border-slate-200 bg-slate-50 p-4">
+                        <h3 class="mb-3 text-sm font-bold text-slate-700">Monthly HOTO workload by shift</h3>
+                        <div class="mb-3 rounded-xl border border-slate-200 bg-white p-3">
+                            <h4 class="mb-2 text-xs font-bold text-slate-600">Total duties across shifts</h4>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${[...team].sort((a, b) => a.name.localeCompare(b.name)).map(member => `<span class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-700">${member.name} <strong class="ml-1">${hotoCounts.get(member.key) || 0}</strong></span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                            ${hotoShifts.map(shift => {
+                                const style = shiftStyles[shift] || defaultStyle;
+                                const shiftMembers = team.filter(member => sortedDates.some(date => assignmentsByDate.get(date)?.get(member.key)?.shift === shift))
+                                    .sort((a, b) => a.name.localeCompare(b.name));
+                                return `
+                                    <div class="rounded-xl border ${style.border} ${style.bg} p-3">
+                                        <h4 class="mb-2 text-xs font-bold ${style.text}">${style.icon} ${getShiftDisplayName(shift)}</h4>
+                                        <div class="flex flex-wrap gap-1.5">
+                                            ${shiftMembers.map(member => `<span class="rounded-full bg-white/90 px-2 py-1 text-[10px] font-semibold text-slate-700">${member.name} <strong class="ml-1">${hotoCountsByShift.get(shift).get(member.key) || 0}</strong></span>`).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </section>
+                `;
+
+                const desktopHotoCalendar = `
+                    <div class="hidden lg:block">
+                        <div class="grid grid-cols-7 gap-px border-t border-slate-200 bg-slate-200">
+                            ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => `<div class="bg-slate-50 p-2 text-center text-xs font-bold uppercase tracking-wide text-slate-500">${day}</div>`).join('')}
+                            ${hotoCalendarCells}
+                        </div>
+                    </div>
+                `;
+
+                const mobileHotoSchedule = `
+                    <div class="space-y-2 border-t border-slate-200 p-3 lg:hidden">
+                        ${sortedDates.map(date => {
+                            const dateObj = new Date(`${date}T00:00:00`);
+                            const assignedForDay = hotoSchedule.get(date) || new Map();
+                            return `
+                                <article class="rounded-xl border border-slate-200 bg-white p-3 ${date === currentDate ? 'ring-2 ring-blue-400' : ''}">
+                                    <h3 class="mb-2 text-sm font-bold text-slate-800">${dateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</h3>
+                                    <div class="space-y-2">${hotoShifts.map(shift => renderHotoAssignment(shift, assignedForDay.get(shift), true)).join('')}</div>
+                                </article>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+
+                contentDiv.innerHTML = `${monthlyHeader}<div class="border-t border-slate-200 px-5 py-3 text-sm text-slate-500">Each shift gets one HOTO owner when an engineer is rostered. The workload counters show the monthly split for every shift.</div>${desktopHotoCalendar}${mobileHotoSchedule}${hotoWorkloadSummary}</section>`;
                 return;
             }
 
