@@ -960,7 +960,7 @@
                         : `rounded-lg border ${style.border} ${style.bg} px-2 py-1`;
                     return `
                         <div class="${cardStyle}" title="${assignee ? assignee.name : 'No engineer scheduled'}">
-                            <span class="block truncate text-xs font-semibold ${style.text}">${assignee ? assignee.name : 'No engineer scheduled'}</span>
+                            <span class="block whitespace-normal break-words text-[11px] leading-tight font-semibold ${style.text}">${assignee ? assignee.name : 'No engineer scheduled'}</span>
                         </div>
                     `;
                 };
