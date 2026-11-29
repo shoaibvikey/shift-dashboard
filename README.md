@@ -6,7 +6,7 @@ ShiftTracker is a static, serverless team roster dashboard for viewing daily and
 
 - **Daily roster:** Shows each shift in its own color-coded card and places the selected member’s shift first. Cards summarize the on-shift, WFO, WFH, Pune, and Noida counts when the source roster includes the relevant tags.
 - **Monthly roster:** Switch between a selected member’s calendar/list and the full team’s shiftwise schedule. Shiftwise mode shows one selectable shift at a time and defaults to the selected member’s most common shift for the month.
-- **Monthly HOTO schedule:** Assigns one HOTO engineer to each active shift on each date, choosing from engineers rostered to work that shift (WFO or WFH). Assignments are balanced against each engineer’s prior monthly HOTO count, and per-shift totals are shown below the calendar.
+- **Monthly HOTO schedule:** Select one shift at a time; it defaults to the selected team member’s most common shift for the month. Each date is assigned to an engineer rostered to work that shift (WFO or WFH), balancing HOTO counts among eligible engineers. Monthly totals for the selected shift are shown below the calendar.
 - **Daily shiftwise totals:** The team table includes per-day totals for on-shift members, Pune, Noida, WFH, and WFO. The selected member’s row is highlighted.
 - **Status summaries:** The individual monthly view shows counts for statuses such as WFO, WFH, WO, FH, leave, holidays, and CO.
 - **Responsive layout:** The header controls fit on one row on mobile. The monthly calendar adapts to smaller screens; the shiftwise table can be scrolled horizontally to reach every date.
