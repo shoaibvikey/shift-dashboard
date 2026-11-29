@@ -906,51 +906,87 @@
                 const displayedHotoShifts = activeHotoShift ? [activeHotoShift] : [];
                 const hotoCounts = new Map(team.map(member => [member.key, 0]));
                 const hotoCountsByShift = new Map(hotoShifts.map(shift => [shift, new Map(team.map(member => [member.key, 0]))]));
-                const previousAssigneeByShift = new Map();
-                const hotoSchedule = new Map();
-
-                sortedDates.forEach((date, dateIndex) => {
+                const weekdayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const hotoWeekdayOwners = new Map(hotoShifts.map(shift => [shift, new Map()]));
+                const hotoSchedule = new Map(sortedDates.map(date => [date, new Map()]));
+                const getEligibleHotoMembers = (date, shift) => {
                     const assignments = assignmentsByDate.get(date) || new Map();
-                    const dayAssignments = new Map();
+                    return Array.from(assignments.entries()).flatMap(([key, assignment]) => {
+                        const member = teamByKey.get(key);
+                        if (!member || assignment.shift !== shift) return [];
+                        return [{ ...member, ...assignment, city: assignment.city || member.city, location: getAssignmentLocation(assignment) }];
+                    }).sort((a, b) => a.name.localeCompare(b.name));
+                };
 
-                    hotoShifts.forEach(shift => {
-                        const eligible = Array.from(assignments.entries()).flatMap(([key, assignment]) => {
-                            const member = teamByKey.get(key);
-                            if (!member || assignment.shift !== shift) return [];
-                            return [{ ...member, ...assignment, city: assignment.city || member.city, location: getAssignmentLocation(assignment) }];
-                        }).sort((a, b) => a.name.localeCompare(b.name));
+                hotoShifts.forEach((shift, shiftIndex) => {
+                    const shiftCounts = hotoCountsByShift.get(shift);
+                    const weekdayOwnerCounts = new Map(team.map(member => [member.key, 0]));
+                    const weekdayGroups = weekdayNames.map((name, weekday) => {
+                        const dates = sortedDates.filter(date => new Date(`${date}T00:00:00`).getDay() === weekday);
+                        const eligibleByDate = new Map(dates.map(date => [date, getEligibleHotoMembers(date, shift)]));
+                        const availabilityCounts = new Map();
+                        eligibleByDate.forEach(eligible => eligible.forEach(member => {
+                            availabilityCounts.set(member.key, (availabilityCounts.get(member.key) || 0) + 1);
+                        }));
+                        const alwaysAvailable = Array.from(availabilityCounts.entries())
+                            .filter(([, count]) => count === dates.length)
+                            .map(([key]) => teamByKey.get(key));
+                        const maxAvailability = Math.max(0, ...availabilityCounts.values());
+                        const repeatableOwners = alwaysAvailable.length
+                            ? alwaysAvailable
+                            : Array.from(availabilityCounts.entries())
+                                .filter(([, count]) => count === maxAvailability)
+                                .map(([key]) => teamByKey.get(key));
+                        return { name, weekday, dates, eligibleByDate, availabilityCounts, repeatableOwners };
+                    }).filter(group => group.dates.length);
 
-                        if (!eligible.length) {
-                            dayAssignments.set(shift, null);
-                            return;
-                        }
+                    // Assign the most constrained weekdays first, while balancing the projected monthly load.
+                    weekdayGroups.sort((a, b) => a.repeatableOwners.length - b.repeatableOwners.length || b.dates.length - a.dates.length || a.weekday - b.weekday);
 
-                        const shiftCounts = hotoCountsByShift.get(shift);
-                        const lowestTotal = Math.min(...eligible.map(member => hotoCounts.get(member.key) || 0));
-                        let candidates = eligible.filter(member => (hotoCounts.get(member.key) || 0) === lowestTotal);
-                        const lowestShiftTotal = Math.min(...candidates.map(member => shiftCounts.get(member.key) || 0));
-                        candidates = candidates.filter(member => (shiftCounts.get(member.key) || 0) === lowestShiftTotal);
+                    weekdayGroups.forEach(group => {
+                        const candidates = group.repeatableOwners;
+                        const rotation = candidates.length ? (group.weekday + shiftIndex) % candidates.length : 0;
+                        const owner = candidates.length ? [...candidates].sort((a, b) => {
+                            const aCoverage = group.availabilityCounts.get(a.key) || 0;
+                            const bCoverage = group.availabilityCounts.get(b.key) || 0;
+                            const aProjectedTotal = (hotoCounts.get(a.key) || 0) + aCoverage;
+                            const bProjectedTotal = (hotoCounts.get(b.key) || 0) + bCoverage;
+                            const aProjectedShift = (shiftCounts.get(a.key) || 0) + aCoverage;
+                            const bProjectedShift = (shiftCounts.get(b.key) || 0) + bCoverage;
+                            const aRank = (candidates.findIndex(member => member.key === a.key) - rotation + candidates.length) % candidates.length;
+                            const bRank = (candidates.findIndex(member => member.key === b.key) - rotation + candidates.length) % candidates.length;
+                            return aProjectedTotal - bProjectedTotal || aProjectedShift - bProjectedShift ||
+                                (weekdayOwnerCounts.get(a.key) || 0) - (weekdayOwnerCounts.get(b.key) || 0) || aRank - bRank;
+                        })[0] : null;
 
-                        const previousAssignee = previousAssigneeByShift.get(shift);
-                        if (candidates.length > 1 && previousAssignee) {
-                            const alternatives = candidates.filter(member => member.key !== previousAssignee);
-                            if (alternatives.length) candidates = alternatives;
-                        }
+                        hotoWeekdayOwners.get(shift).set(group.weekday, owner);
+                        if (owner) weekdayOwnerCounts.set(owner.key, (weekdayOwnerCounts.get(owner.key) || 0) + 1);
 
-                        const rotation = (dateIndex + shiftOrder.indexOf(shift)) % eligible.length;
-                        const assignee = candidates.sort((a, b) => {
-                            const aRank = (eligible.findIndex(member => member.key === a.key) - rotation + eligible.length) % eligible.length;
-                            const bRank = (eligible.findIndex(member => member.key === b.key) - rotation + eligible.length) % eligible.length;
-                            return aRank - bRank || a.name.localeCompare(b.name);
-                        })[0];
+                        group.dates.forEach((date, occurrenceIndex) => {
+                            const eligible = group.eligibleByDate.get(date) || [];
+                            let assignee = eligible.find(member => member.key === owner?.key) || null;
 
-                        dayAssignments.set(shift, assignee);
-                        hotoCounts.set(assignee.key, (hotoCounts.get(assignee.key) || 0) + 1);
-                        shiftCounts.set(assignee.key, (shiftCounts.get(assignee.key) || 0) + 1);
-                        previousAssigneeByShift.set(shift, assignee.key);
+                            // If the recurring owner is rostered off on a particular date, choose a balanced on-shift backup.
+                            if (!assignee && eligible.length) {
+                                const backupRotation = (occurrenceIndex + shiftIndex) % eligible.length;
+                                assignee = [...eligible].sort((a, b) => {
+                                    const aTotal = hotoCounts.get(a.key) || 0;
+                                    const bTotal = hotoCounts.get(b.key) || 0;
+                                    const aShift = shiftCounts.get(a.key) || 0;
+                                    const bShift = shiftCounts.get(b.key) || 0;
+                                    const aRank = (eligible.findIndex(member => member.key === a.key) - backupRotation + eligible.length) % eligible.length;
+                                    const bRank = (eligible.findIndex(member => member.key === b.key) - backupRotation + eligible.length) % eligible.length;
+                                    return aTotal - bTotal || aShift - bShift || aRank - bRank;
+                                })[0];
+                            }
+
+                            hotoSchedule.get(date).set(shift, assignee);
+                            if (assignee) {
+                                hotoCounts.set(assignee.key, (hotoCounts.get(assignee.key) || 0) + 1);
+                                shiftCounts.set(assignee.key, (shiftCounts.get(assignee.key) || 0) + 1);
+                            }
+                        });
                     });
-
-                    hotoSchedule.set(date, dayAssignments);
                 });
 
                 const renderHotoAssignment = (shift, assignee, compact = false) => {
@@ -993,9 +1029,19 @@
                     ? team.filter(member => sortedDates.some(date => assignmentsByDate.get(date)?.get(member.key)?.shift === activeHotoShift))
                         .sort((a, b) => a.name.localeCompare(b.name))
                     : [];
+                const selectedWeekdayOwners = hotoWeekdayOwners.get(activeHotoShift) || new Map();
                 const hotoWorkloadSummary = activeHotoShift ? `
                     <section class="border-t border-slate-200 bg-slate-50 p-4">
                         <h3 class="mb-3 text-sm font-bold text-slate-700">Monthly HOTO workload · ${getShiftDisplayName(activeHotoShift)}</h3>
+                        <div class="mb-3">
+                            <h4 class="mb-2 text-xs font-semibold text-slate-600">Recurring weekday owners</h4>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${weekdayNames.map((day, weekday) => {
+                                    const owner = selectedWeekdayOwners.get(weekday);
+                                    return `<span class="rounded-full ${selectedShiftStyle.bg} px-2.5 py-1 text-[11px] font-semibold ${selectedShiftStyle.text}">${day}: ${owner ? owner.name : 'No owner'}</span>`;
+                                }).join('')}
+                            </div>
+                        </div>
                         <div class="flex flex-wrap gap-2">
                             ${selectedShiftMembers.map(member => `<span class="rounded-full ${selectedShiftStyle.bg} px-3 py-1.5 text-xs font-semibold ${selectedShiftStyle.text}">${member.name}<strong class="ml-2">${hotoCountsByShift.get(activeHotoShift).get(member.key) || 0}</strong></span>`).join('')}
                         </div>
