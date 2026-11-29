@@ -955,16 +955,12 @@
 
                 const renderHotoAssignment = (shift, assignee, compact = false) => {
                     const style = shiftStyles[shift] || defaultStyle;
-                    const shiftName = shiftNameLabels[shift] || getShiftLabel(shift);
-                    const time = shift.replace(' IST', '');
+                    const cardStyle = compact
+                        ? `rounded-md ${style.bg} px-2 py-1.5`
+                        : `rounded-lg border ${style.border} ${style.bg} px-2 py-1`;
                     return `
-                        <div class="${compact ? 'flex items-center gap-2' : 'rounded-lg border p-2'} ${compact ? '' : `${style.bg} ${style.border}`}" title="${assignee ? `${assignee.name} · ${shift} · ${assignee.location || 'location not listed'}` : `No engineer scheduled for ${shift}`} ">
-                            <span class="shrink-0 rounded-md px-1.5 py-1 text-[10px] font-bold ${style.bg} ${style.text}" title="${shift}">${style.icon}</span>
-                            <div class="min-w-0 flex-1 ${compact ? '' : 'mt-1'}">
-                                <div class="truncate text-[10px] font-semibold ${style.text}">${shiftName}${compact ? '' : ` · ${time}`}</div>
-                                <div class="truncate text-xs font-semibold text-slate-800">${assignee ? assignee.name : 'No engineer scheduled'}</div>
-                                ${assignee?.location ? `<div class="text-[10px] font-medium text-slate-500">${assignee.city ? `${assignee.city} · ` : ''}${assignee.location}</div>` : ''}
-                            </div>
+                        <div class="${cardStyle}" title="${assignee ? assignee.name : 'No engineer scheduled'}">
+                            <span class="block truncate text-xs font-semibold ${style.text}">${assignee ? assignee.name : 'No engineer scheduled'}</span>
                         </div>
                     `;
                 };
