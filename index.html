@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HB | L1 Roster</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>ShiftTracker · Team roster</title>
+    <meta name="description" content="Team shift schedules and monthly HOTO assignments">
+    <link rel="preload" href="assets/fonts/mona-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css?v=mobile-cell-padding-2">
     <script>
         try {
             const savedTheme = localStorage.getItem('shift-dashboard-theme');
@@ -15,207 +17,45 @@
             // Keep the dashboard usable when browser storage is unavailable.
         }
     </script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-        }
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        
-        details > summary { list-style: none; }
-        details > summary::-webkit-details-marker { display: none; }
-
-        html { color-scheme: light; }
-        html.dark { color-scheme: dark; }
-        html.dark body { background-color: #0b1220; color: #e2e8f0; }
-        html.dark input { color-scheme: dark; }
-
-        html.dark [class~="bg-white"] { background-color: #172033; }
-        html.dark [class~="bg-white/90"] { background-color: rgb(30 41 59 / 0.9); }
-        html.dark [class~="bg-white/50"] { background-color: rgb(30 41 59 / 0.5); }
-        html.dark [class~="bg-slate-50"] { background-color: #111827; }
-        html.dark [class~="bg-slate-50/50"] { background-color: rgb(17 24 39 / 0.6); }
-        html.dark [class~="bg-blue-50/30"] { background-color: rgb(30 58 138 / 0.24); }
-        html.dark [class~="bg-slate-100"] { background-color: #1e293b; }
-        html.dark [class~="bg-slate-200"] { background-color: #334155; }
-        html.dark [class~="hover:bg-slate-50"]:hover { background-color: #1e293b; }
-        html.dark [class~="hover:bg-slate-50/50"]:hover { background-color: #1e293b; }
-
-        html.dark [class~="text-slate-900"] { color: #f8fafc; }
-        html.dark [class~="text-slate-800"],
-        html.dark [class~="text-slate-700"] { color: #e2e8f0; }
-        html.dark [class~="text-slate-600"] { color: #cbd5e1; }
-        html.dark [class~="text-slate-500"],
-        html.dark [class~="text-slate-400"] { color: #94a3b8; }
-        html.dark [class*="border-slate-"] { border-color: #334155; }
-
-        html.dark [class~="bg-amber-50"] { background-color: #3f2a12; }
-        html.dark [class~="border-amber-200"] { border-color: #92400e; }
-        html.dark [class~="text-amber-700"] { color: #fcd34d; }
-        html.dark [class~="bg-blue-50"] { background-color: #172554; }
-        html.dark [class~="border-blue-200"] { border-color: #1d4ed8; }
-        html.dark [class~="text-blue-700"] { color: #93c5fd; }
-        html.dark [class~="bg-indigo-50"] { background-color: #1e1b4b; }
-        html.dark [class~="border-indigo-200"] { border-color: #4338ca; }
-        html.dark [class~="text-indigo-700"] { color: #a5b4fc; }
-        html.dark [class~="bg-emerald-50"] { background-color: #052e2b; }
-        html.dark [class~="border-emerald-200"] { border-color: #047857; }
-        html.dark [class~="text-emerald-700"] { color: #6ee7b7; }
-        html.dark [class~="bg-rose-50"] { background-color: #4c1d2a; }
-        html.dark [class~="border-rose-200"] { border-color: #be123c; }
-        html.dark [class~="text-rose-700"] { color: #fda4af; }
-        html.dark [class~="bg-purple-50"] { background-color: #3b0764; }
-        html.dark [class~="border-purple-200"] { border-color: #7e22ce; }
-        html.dark [class~="text-purple-700"] { color: #d8b4fe; }
-        html.dark [class~="bg-cyan-50"] { background-color: #083344; }
-        html.dark [class~="border-cyan-200"] { border-color: #0e7490; }
-        html.dark [class~="text-cyan-700"] { color: #67e8f9; }
-        html.dark [class~="bg-orange-50"] { background-color: #431407; }
-        html.dark [class~="border-orange-200"] { border-color: #c2410c; }
-        html.dark [class~="text-orange-700"] { color: #fdba74; }
-        html.dark [class~="bg-pink-50"] { background-color: #500724; }
-        html.dark [class~="border-pink-200"] { border-color: #9d174d; }
-        html.dark [class~="text-pink-700"] { color: #f9a8d4; }
-        html.dark [class~="bg-green-100"] { background-color: #064e3b; }
-        html.dark [class~="text-green-700"] { color: #6ee7b7; }
-        html.dark [class~="bg-purple-100"] { background-color: #581c87; }
-        html.dark [class~="text-purple-700"] { color: #e9d5ff; }
-
-        .monthly-selected-row > th,
-        .monthly-selected-row > td { border-top: 2px solid #60a5fa; border-bottom: 2px solid #60a5fa; }
-        .monthly-selected-row > th:first-child { border-left: 4px solid #3b82f6; }
-        html.dark .monthly-selected-row > th,
-        html.dark .monthly-selected-row > td { border-top-color: #3b82f6; border-bottom-color: #3b82f6; }
-
-        :root {
-            --md-background: #f6f7fb;
-            --md-surface: #ffffff;
-            --md-surface-container: #eef0f7;
-            --md-outline: #c6c9d4;
-            --md-on-surface: #1a1b20;
-            --md-on-surface-variant: #5b5f6b;
-            --md-primary: #3159c9;
-            --md-primary-container: #dfe5ff;
-            --md-elevation-1: 0 1px 2px rgb(20 27 48 / 0.08), 0 1px 3px rgb(20 27 48 / 0.06);
-            --md-elevation-2: 0 2px 6px rgb(20 27 48 / 0.10), 0 1px 2px rgb(20 27 48 / 0.06);
-        }
-        html.dark {
-            --md-background: #111318;
-            --md-surface: #1b1c20;
-            --md-surface-container: #25272e;
-            --md-outline: #454852;
-            --md-on-surface: #e3e2e8;
-            --md-on-surface-variant: #c2c5d0;
-            --md-primary: #b8c4ff;
-            --md-primary-container: #293d7c;
-            --md-elevation-1: 0 1px 3px rgb(0 0 0 / 0.24);
-            --md-elevation-2: 0 4px 10px rgb(0 0 0 / 0.28);
-        }
-
-        body { background-color: var(--md-background); }
-        body.text-slate-800 { color: var(--md-on-surface); }
-        html.dark body { background-color: var(--md-background); color: var(--md-on-surface); }
-        body > div.max-w-6xl > header { border-color: var(--md-outline); }
-        body > div.max-w-6xl > header h1 { letter-spacing: -0.04em; }
-
-        #user-select,
-        #date-picker,
-        #month-picker,
-        #monthly-shift-select,
-        #hoto-shift-select,
-        #theme-toggle {
-            min-height: 48px;
-            border-color: var(--md-outline);
-            border-radius: 12px;
-            background-color: var(--md-surface);
-            color: var(--md-on-surface);
-            box-shadow: var(--md-elevation-1);
-        }
-        #theme-toggle { width: 48px; height: 48px; border-radius: 16px; }
-        .mobile-header-control-row {
-            display: grid;
-            width: 100%;
-            grid-template-columns: max-content minmax(0, 1fr) 48px;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .mobile-header-control-row #date-picker-container,
-        .mobile-header-control-row #month-picker-container { min-width: 0; width: 100%; }
-        .mobile-header-control-row #date-picker,
-        .mobile-header-control-row #month-picker { min-width: 0; width: 100%; padding-inline: 0.5rem; font-size: 0.8rem; }
-        @media (max-width: 639px) {
-            .mobile-header-control-row #date-picker,
-            .mobile-header-control-row #month-picker { padding-right: 2.25rem; }
-        }
-        @media (min-width: 640px) {
-            .mobile-header-control-row { display: contents; }
-            .mobile-header-control-row #date-picker-container,
-            .mobile-header-control-row #month-picker-container { width: auto; }
-            .mobile-header-control-row #date-picker,
-            .mobile-header-control-row #month-picker { width: auto; font-size: 0.875rem; }
-        }
-        #user-select:focus,
-        #date-picker:focus,
-        #month-picker:focus,
-        #monthly-shift-select:focus,
-        #hoto-shift-select:focus,
-        #theme-toggle:focus-visible { outline: 3px solid rgb(49 89 201 / 0.22); outline-offset: 1px; }
-        #btn-daily,
-        #btn-monthly { border-radius: 999px; }
-        #btn-daily.bg-white,
-        #btn-monthly.bg-white {
-            border: 1px solid transparent;
-            background-color: var(--md-primary-container);
-            color: var(--md-primary);
-            box-shadow: none;
-        }
-        body > div.max-w-6xl > header > div > div.bg-slate-200 { border-radius: 999px; background-color: var(--md-surface-container); }
-
-        #content > div > div.grid > article,
-        #content > section {
-            border-radius: 20px;
-            box-shadow: var(--md-elevation-1);
-        }
-        #content [aria-label="Monthly roster view"] { border-radius: 999px; background-color: var(--md-surface-container); }
-        #content [aria-label="Monthly roster view"] button { border-radius: 999px; }
-        #content [aria-label="Monthly roster view"] button.bg-white { background-color: var(--md-primary-container); color: var(--md-primary); box-shadow: none; }
-        #content table th,
-        #content table td { border-color: var(--md-outline); }
-        #content table { background-color: var(--md-surface); }
-
-        html.dark #user-select,
-        html.dark #date-picker,
-        html.dark #month-picker,
-        html.dark #monthly-shift-select,
-        html.dark #hoto-shift-select,
-        html.dark #theme-toggle { background-color: var(--md-surface); color: var(--md-on-surface); border-color: var(--md-outline); }
-        html.dark #btn-daily.bg-white,
-        html.dark #btn-monthly.bg-white,
-        html.dark #content [aria-label="Monthly roster view"] button.bg-white { background-color: var(--md-primary-container); color: var(--md-primary); }
-        html.dark body > div.max-w-6xl > header > div > div.bg-slate-200,
-        html.dark #content [aria-label="Monthly roster view"] { background-color: var(--md-surface-container); }
-        html.dark #content table { background-color: var(--md-surface); }
-    </style>
 </head>
-<body class="min-h-screen p-4 md:p-8 flex justify-center text-slate-800">
-
-    <div class="max-w-6xl w-full">
+<body class="app-body text-slate-800">
+    <div class="app-shell">
+        <aside class="workspace-rail" aria-label="Workspace navigation">
+            <div class="rail-logo" aria-label="ShiftTracker">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="3"/>
+                    <path d="M7 3v4m10-4v4M3 10h18m-13 4h3m3 0h3m-9 3h3" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <nav class="rail-nav" aria-label="Roster views">
+                <button type="button" class="rail-link" data-workspace-view="daily" onclick="navigateWorkspace('daily')" title="Daily roster" aria-label="Daily roster">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h6" stroke-linecap="round"/></svg>
+                    <span>Daily</span>
+                </button>
+                <button type="button" class="rail-link" data-workspace-view="monthly" onclick="navigateWorkspace('monthly')" title="Monthly roster" aria-label="Monthly roster">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m3 0h2m3 0h1m-11 3h2m3 0h2" stroke-linecap="round"/></svg>
+                    <span>Monthly</span>
+                </button>
+                <button type="button" class="rail-link" data-workspace-view="hoto" onclick="navigateWorkspace('hoto')" title="HOTO schedule" aria-label="HOTO schedule">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>HOTO</span>
+                </button>
+            </nav>
+        </aside>
+        <div class="workspace">
         
         <!-- Header Section -->
-        <header class="mb-8 text-center md:text-left flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-slate-200 pb-6">
-            <div>
+        <header class="app-header mb-8 flex flex-col gap-4 border-b border-slate-200 pb-6 md:flex-row md:items-center md:justify-between">
+            <div class="brand-lockup">
                 <h1 class="text-3xl font-bold text-slate-900 tracking-tight">ShiftTracker</h1>
             </div>
             
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:flex-wrap justify-end">
+            <div class="header-controls">
                 
                 <!-- Team Member Selector -->
-                <div class="relative flex items-center w-full sm:w-auto">
+                <div class="user-picker relative flex items-center w-full sm:w-auto">
                     <label for="user-select" class="sr-only">Select Team Member</label>
-                    <select id="user-select" class="bg-white border border-slate-300 text-slate-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full sm:w-56 p-2 pr-8 shadow-sm transition-all duration-200 cursor-pointer hover:border-slate-400 font-semibold appearance-none">
+                    <select id="user-select" class="bg-white border border-slate-300 text-slate-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full sm:w-56 p-2 pr-8 shadow-sm transition-colors duration-200 cursor-pointer hover:border-slate-400 font-semibold appearance-none">
                         <option>Loading team...</option>
                     </select>
                     <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
@@ -224,36 +64,30 @@
                 </div>
 
                 <div class="mobile-header-control-row">
-                    <!-- View Toggles -->
-                    <div class="bg-slate-200 p-1 rounded-lg inline-flex self-center sm:self-auto shrink-0">
-                        <button id="btn-daily" onclick="setView('daily')" class="px-4 py-1.5 rounded-md text-sm font-semibold shadow bg-white text-slate-800 transition-all">Daily</button>
-                        <button id="btn-monthly" onclick="setView('monthly')" class="px-4 py-1.5 rounded-md text-sm font-medium text-slate-500 hover:text-slate-700 transition-all">Monthly</button>
-                    </div>
-
                     <!-- Date Picker (Daily View) -->
-                    <div class="relative flex items-center w-full sm:w-auto" id="date-picker-container">
+                    <div class="date-control relative flex items-center w-full sm:w-auto" id="date-picker-container">
                         <label for="date-picker" class="sr-only">Select Date</label>
                         <input type="date" id="date-picker"
-                            class="bg-white border border-slate-300 text-slate-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2 shadow-sm transition-all duration-200 cursor-pointer hover:border-slate-400 font-medium">
+                            class="bg-white border border-slate-300 text-slate-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2 shadow-sm transition-colors duration-200 cursor-pointer hover:border-slate-400 font-medium">
                     </div>
 
                     <!-- Month Picker (Monthly View) -->
-                    <div class="relative flex items-center w-full sm:w-auto" id="month-picker-container" style="display: none;">
+                    <div class="date-control relative flex items-center w-full sm:w-auto" id="month-picker-container" style="display: none;">
                         <label for="month-picker" class="sr-only">Select Month</label>
                         <input type="month" id="month-picker"
-                            class="bg-white border border-slate-300 text-slate-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2 shadow-sm transition-all duration-200 cursor-pointer hover:border-slate-400 font-medium">
+                            class="bg-white border border-slate-300 text-slate-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2 shadow-sm transition-colors duration-200 cursor-pointer hover:border-slate-400 font-medium">
                     </div>
 
                     <button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"
                         class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white p-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50">
-                        <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
+                        <span id="theme-toggle-icon" aria-hidden="true"></span>
                     </button>
                 </div>
             </div>
         </header>
 
         <!-- Main Content Area -->
-        <main id="content" class="space-y-6 min-h-[300px] pb-12">
+        <main id="content" class="space-y-6 min-h-[300px] pb-12" aria-live="polite">
             <!-- Loading Placeholder -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center animate-pulse">
                 <div class="h-4 bg-slate-200 rounded w-3/4 mx-auto mb-4"></div>
@@ -261,6 +95,7 @@
             </div>
         </main>
 
+        </div>
     </div>
 
     <script>
@@ -275,17 +110,17 @@
         let currentDate = ''; 
 
         const shiftStyles = {
-            "6 AM - 3 PM IST": { bg: "bg-amber-50", border: "border-amber-200", text: "text-amber-700", icon: "🌅" },
-            "2 PM - 11 PM IST": { bg: "bg-blue-50", border: "border-blue-200", text: "text-blue-700", icon: "🌤️" },
-            "10 PM - 7 AM IST": { bg: "bg-indigo-50", border: "border-indigo-200", text: "text-indigo-700", icon: "🌙" },
-            "WFO": { bg: "bg-emerald-50", border: "border-emerald-200", text: "text-emerald-700", icon: "🏢" },
-            "WFH": { bg: "bg-purple-50", border: "border-purple-200", text: "text-purple-700", icon: "🏠" },
-            "WO": { bg: "bg-slate-100", border: "border-slate-300", text: "text-slate-600", icon: "🌴" },
-            "Leave": { bg: "bg-rose-50", border: "border-rose-200", text: "text-rose-700", icon: "🤒" },
-            "Holiday": { bg: "bg-pink-50", border: "border-pink-200", text: "text-pink-700", icon: "🎉" },
-            "FH": { bg: "bg-cyan-50", border: "border-cyan-200", text: "text-cyan-700", icon: "🏖️" },
-            "F H": { bg: "bg-cyan-50", border: "border-cyan-200", text: "text-cyan-700", icon: "🏖️" },
-            "CO": { bg: "bg-orange-50", border: "border-orange-200", text: "text-orange-700", icon: "⏱️" }
+            "6 AM - 3 PM IST": { bg: "bg-amber-50", border: "border-amber-200", text: "text-amber-700" },
+            "2 PM - 11 PM IST": { bg: "bg-blue-50", border: "border-blue-200", text: "text-blue-700" },
+            "10 PM - 7 AM IST": { bg: "bg-indigo-50", border: "border-indigo-200", text: "text-indigo-700" },
+            "WFO": { bg: "bg-emerald-50", border: "border-emerald-200", text: "text-emerald-700" },
+            "WFH": { bg: "bg-purple-50", border: "border-purple-200", text: "text-purple-700" },
+            "WO": { bg: "bg-slate-100", border: "border-slate-300", text: "text-slate-600" },
+            "Leave": { bg: "bg-rose-50", border: "border-rose-200", text: "text-rose-700" },
+            "Holiday": { bg: "bg-pink-50", border: "border-pink-200", text: "text-pink-700" },
+            "FH": { bg: "bg-cyan-50", border: "border-cyan-200", text: "text-cyan-700" },
+            "F H": { bg: "bg-cyan-50", border: "border-cyan-200", text: "text-cyan-700" },
+            "CO": { bg: "bg-orange-50", border: "border-orange-200", text: "text-orange-700" }
         };
         
         const shiftOrder = [
@@ -295,7 +130,7 @@
         ];
         const nonWorkingShiftOrder = ["WO", "Leave", "CO", "FH", "F H", "Holiday"];
 
-        const defaultStyle = { bg: "bg-slate-50", border: "border-slate-200", text: "text-slate-700", icon: "📋" };
+        const defaultStyle = { bg: "bg-slate-50", border: "border-slate-200", text: "text-slate-700" };
         const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
         // Parses out the WFO/WFH tag if present
@@ -355,7 +190,9 @@
             button.setAttribute('aria-label', label);
             button.setAttribute('aria-pressed', String(isDark));
             button.title = label;
-            document.getElementById('theme-toggle-icon').textContent = isDark ? '☀️' : '🌙';
+            document.getElementById('theme-toggle-icon').innerHTML = isDark
+                ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>'
+                : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.2A8.2 8.2 0 0 1 9.8 3.2 8.8 8.8 0 1 0 20.8 14.2Z"></path></svg>';
         }
 
         function setTheme(theme) {
@@ -525,7 +362,27 @@
 
         function setMonthlyMode(mode) {
             monthlyViewMode = ['person', 'shiftwise', 'hoto'].includes(mode) ? mode : 'person';
+            updateWorkspaceNavigation();
             renderMonthlyView();
+        }
+
+        function updateWorkspaceNavigation() {
+            const active = currentView === 'daily' ? 'daily' : monthlyViewMode === 'hoto' ? 'hoto' : 'monthly';
+            document.querySelectorAll('[data-workspace-view]').forEach(button => {
+                const selected = button.dataset.workspaceView === active;
+                button.classList.toggle('is-active', selected);
+                if (selected) button.setAttribute('aria-current', 'page');
+                else button.removeAttribute('aria-current');
+            });
+        }
+
+        function navigateWorkspace(view) {
+            if (view === 'daily') {
+                setView('daily');
+                return;
+            }
+            setMonthlyMode(view === 'hoto' ? 'hoto' : 'person');
+            setView('monthly');
         }
 
         function setMonthlyShiftFilter(shift) {
@@ -540,140 +397,188 @@
 
         function setView(view) {
             currentView = view;
-            const btnDaily = document.getElementById('btn-daily');
-            const btnMonthly = document.getElementById('btn-monthly');
             const datePickerContainer = document.getElementById('date-picker-container');
             const monthPickerContainer = document.getElementById('month-picker-container');
 
             if (view === 'daily') {
-                btnDaily.className = "px-4 py-1.5 rounded-md text-sm font-semibold shadow bg-white text-slate-800 transition-all";
-                btnMonthly.className = "px-4 py-1.5 rounded-md text-sm font-medium text-slate-500 hover:text-slate-700 transition-all";
                 datePickerContainer.style.display = "flex";
                 monthPickerContainer.style.display = "none";
                 renderDailyView();
             } else {
-                btnMonthly.className = "px-4 py-1.5 rounded-md text-sm font-semibold shadow bg-white text-slate-800 transition-all";
-                btnDaily.className = "px-4 py-1.5 rounded-md text-sm font-medium text-slate-500 hover:text-slate-700 transition-all";
                 datePickerContainer.style.display = "none";
                 monthPickerContainer.style.display = "flex";
                 renderMonthlyView();
             }
+            updateWorkspaceNavigation();
+        }
+
+        function getMonthlyBaseShifts() {
+            const counts = new Map();
+            for (const day of Object.values(currentLoadedData)) {
+                for (const shift of shiftOrder) {
+                    for (const raw of (Array.isArray(day[shift]) ? day[shift] : [])) {
+                        const key = formatName(raw).toLocaleLowerCase();
+                        if (!counts.has(key)) counts.set(key, new Map());
+                        const memberCounts = counts.get(key);
+                        memberCounts.set(shift, (memberCounts.get(shift) || 0) + 1);
+                    }
+                }
+            }
+            return new Map(Array.from(counts, ([key, shifts]) => {
+                const ranked = Array.from(shifts).sort((a, b) => b[1] - a[1] || shiftOrder.indexOf(a[0]) - shiftOrder.indexOf(b[0]));
+                return [key, ranked[0][0]];
+            }));
+        }
+
+        function escapeRosterText(value) {
+            return String(value).replace(/[&<>"']/g, char => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[char]);
+        }
+
+        function calculateOfficeAllowance(wfo, wfh, unknown = 0) {
+            const workingDays = wfo + wfh;
+            const percent = workingDays ? (100 * wfo / workingDays) : null;
+            const belowTarget = workingDays > 0 && 5 * wfo < 3 * workingDays;
+            // A leave day replaces a WFO day and removes it from working days.
+            const maxLeave = !workingDays || unknown ? null : belowTarget ? 0 :
+                Math.max(0, Math.min(wfo - (wfh === 0 ? 1 : 0), Math.floor((2 * wfo - 3 * wfh) / 2)));
+            return { wfo, wfh, unknown, percent, belowTarget, maxLeave };
+        }
+
+        function renderOfficeStats(stats, compact = false) {
+            const percent = stats.percent === null ? 'N/A' : `${Number(stats.percent.toFixed(1))}%`;
+            const leave = stats.maxLeave === null ? 'N/A' : `${stats.maxLeave} ${stats.maxLeave === 1 ? 'day' : 'days'}`;
+            const warning = stats.unknown ? 'Work location missing on some days' : stats.belowTarget ? 'Below 60% target' : '';
+            return `<div class="office-stats ${compact ? 'office-stats--compact' : ''}">
+                <span class="office-stat ${stats.belowTarget && !stats.unknown ? 'office-stat--warning' : ''}">WFO %${stats.unknown ? ' (tagged)' : ''} <strong>${percent}</strong></span>
+                <span class="office-stat">WFO leave available <strong>${leave}</strong></span>
+                ${warning ? `<span class="office-stat-warning">${warning}</span>` : ''}
+            </div>`;
+        }
+
+        function renderOfficeColumns(stats) {
+            const workingDays = stats.wfo + stats.wfh;
+            const formatPercent = days => workingDays ? `${Number((100 * days / workingDays).toFixed(1))}%` : 'N/A';
+            const leave = stats.maxLeave === null ? 'N/A' : `${stats.maxLeave} ${stats.maxLeave === 1 ? 'day' : 'days'}`;
+            const warning = stats.unknown ? 'Missing work locations' : stats.belowTarget ? 'Below 60% target' : '';
+            const cellClass = 'attendance-value border-b border-r border-slate-200';
+            return `<td class="${cellClass}">
+                        <strong class="${stats.belowTarget && !stats.unknown ? 'attendance-warning' : 'attendance-wfo'}">${formatPercent(stats.wfo)}</strong>
+                        ${warning ? `<small class="attendance-warning">${warning}</small>` : ''}
+                    </td>
+                    <td class="${cellClass}"><strong class="attendance-wfh">${formatPercent(stats.wfh)}</strong></td>
+                    <td class="${cellClass}"><strong>${leave}</strong></td>`;
         }
 
         function renderDailyView() {
-            if (Object.keys(currentLoadedData).length === 0) return; 
+            if (Object.keys(currentLoadedData).length === 0) return;
 
             const dayData = currentLoadedData[currentDate];
             const contentDiv = document.getElementById('content');
-            
             if (!dayData) {
-                contentDiv.innerHTML = `
-                    <div class="bg-white border border-slate-200 text-slate-500 px-4 py-8 rounded-2xl shadow-sm text-center max-w-3xl mx-auto">
-                        <p>No shift assignments found for this exact date.</p>
-                    </div>`;
+                contentDiv.innerHTML = '<p class="daily-notice">No shift assignments found for this exact date.</p>';
                 return;
             }
 
-            const shiftEntries = Object.entries(dayData)
-                .filter(([shift, members]) => Number.isNaN(Number(shift)) && Array.isArray(members) && members.length > 0)
-                .map(([shift, rawMembers]) => ({
+            const entries = Object.entries(dayData)
+                .filter(([shift, members]) => Number.isNaN(Number(shift)) && Array.isArray(members))
+                .map(([shift, members]) => ({
                     shift,
-                    members: rawMembers.map(raw => ({
-                        raw,
+                    members: members.map(raw => ({
                         name: formatName(raw),
                         location: getLocation(raw),
                         city: getOfficeCity(raw)
                     }))
                 }));
-
-            const myEntry = shiftEntries.find(entry => entry.members.some(member => member.name === selectedUser));
-            shiftEntries.sort((a, b) => {
-                if (a.shift === myEntry?.shift) return -1;
-                if (b.shift === myEntry?.shift) return 1;
-                return getShiftSortValue(a.shift) - getShiftSortValue(b.shift) || a.shift.localeCompare(b.shift);
+            const baseShifts = getMonthlyBaseShifts();
+            const weeklyOff = entries.find(entry => entry.shift.toUpperCase() === 'WO')?.members || [];
+            const offByShift = new Map(shiftOrder.map(shift => [shift, []]));
+            const unassignedOff = [];
+            weeklyOff.forEach(member => {
+                const shift = baseShifts.get(member.name.toLocaleLowerCase());
+                if (offByShift.has(shift)) offByShift.get(shift).push(member);
+                else unassignedOff.push(member);
             });
 
-            const allMembers = shiftEntries.flatMap(entry => entry.members);
-            const cityTaggedCount = allMembers.filter(member => member.city).length;
-            const missingCityCount = allMembers.length - cityTaggedCount;
-            const cityNote = cityTaggedCount === 0
-                ? 'Pune/Noida counts are unavailable because this roster has no city tags.'
-                : missingCityCount > 0
-                    ? `City tags are present for ${cityTaggedCount} of ${allMembers.length} assignments; untagged members are not included in Pune/Noida counts.`
-                    : '';
-
-            let html = `
-                <div class="max-w-6xl mx-auto space-y-4">
-                    ${!myEntry ? `<div class="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">${selectedUser} has no shift assignment for this date.</div>` : ''}
-                    ${cityNote ? `<p class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600">${cityNote} Add a city after each member's WFO/WFH tag, for example <code class="rounded bg-slate-100 px-1.5 py-0.5">Name | WFO | Pune</code> or <code class="rounded bg-slate-100 px-1.5 py-0.5">Name | WFH | Noida</code>.</p>` : ''}
-                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            `;
-
-            shiftEntries.forEach(entry => {
-                const { shift, members } = entry;
-                const isMyShift = shift === myEntry?.shift;
-                const isStatusGroup = isNonWorkingShift(shift);
-                const style = shiftStyles[shift] || defaultStyle;
-                const sortedMembers = [...members].sort((a, b) => {
-                    if (a.name === selectedUser) return -1;
-                    if (b.name === selectedUser) return 1;
-                    const locationRank = value => value === 'WFO' ? 0 : value === 'WFH' ? 1 : 2;
-                    return locationRank(a.location) - locationRank(b.location) || a.name.localeCompare(b.name);
-                });
-                const hasLocationData = members.some(member => member.location) || /^(WFO|WFH)$/i.test(shift);
-                const wfoCount = /^(WFO)$/i.test(shift) ? members.length : members.filter(member => member.location === 'WFO').length;
-                const wfhCount = /^(WFH)$/i.test(shift) ? members.length : members.filter(member => member.location === 'WFH').length;
-                const hasCityData = members.some(member => member.city);
-                const puneCount = members.filter(member => member.city === 'Pune').length;
-                const noidaCount = members.filter(member => member.city === 'Noida').length;
-                const metric = (label, value) => `<span class="inline-flex items-center gap-1 rounded-lg bg-white/90 px-2.5 py-1 text-xs text-slate-600"><span>${label}</span><strong class="font-bold text-slate-800">${value}</strong></span>`;
-                const placementClass = isMyShift ? 'md:col-span-2 xl:col-span-3 ring-2 ring-blue-500/30' : '';
-                const memberGridClass = isMyShift ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1';
-
-                html += `
-                    <article class="${style.bg} border ${style.border} ${placementClass} rounded-2xl p-5 shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 border-b ${style.border} pb-3">
-                            <h2 class="flex items-center gap-2 text-lg font-bold ${style.text}">
-                                <span aria-hidden="true">${style.icon}</span>
-                                <span>${shift}</span>
-                            </h2>
-                            ${isMyShift ? `<span class="rounded-full bg-blue-600 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">${isStatusGroup ? 'Your status' : 'Your shift'}</span>` : ''}
-                        </div>
-                        <div class="mt-4 flex flex-wrap gap-2">
-                            ${metric(isStatusGroup ? 'Members' : 'On shift', members.length)}
-                            ${!isStatusGroup ? `
-                                ${metric('WFO', hasLocationData ? wfoCount : '—')}
-                                ${metric('WFH', hasLocationData ? wfhCount : '—')}
-                                ${metric('Pune', hasCityData ? puneCount : '—')}
-                                ${metric('Noida', hasCityData ? noidaCount : '—')}
-                                ${hasCityData && members.some(member => !member.city) ? metric('City missing', members.filter(member => !member.city).length) : ''}
-                            ` : ''}
-                        </div>
-                        <ul class="mt-4 grid ${memberGridClass} gap-2">
-                            ${sortedMembers.map(member => {
-                                const location = member.location || (/^WFO$/i.test(shift) ? 'WFO' : /^WFH$/i.test(shift) ? 'WFH' : null);
-                                const badge = getStatusBadge({ shift, location });
-                                const dotClass = location === 'WFO' ? 'bg-green-500' : location === 'WFH' ? 'bg-purple-500' : 'bg-slate-300';
-                                const cityBadge = member.city ? `<span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">${member.city}</span>` : '';
-
-                                return `
-                                    <li class="flex min-w-0 items-center gap-2 px-1 py-2.5 text-sm font-medium text-slate-800">
-                                        <span class="h-2 w-2 shrink-0 rounded-full ${dotClass}" aria-hidden="true"></span>
-                                        <span class="min-w-0 flex-1 truncate">${member.name}</span>
-                                        ${cityBadge}${badge}
-                                    </li>
-                                `;
-                            }).join('')}
-                        </ul>
-                    </article>
-                `;
+            const selectedKey = selectedUser.toLocaleLowerCase();
+            const selectedWorkingShift = shiftOrder.find(shift =>
+                entries.find(entry => entry.shift === shift)?.members.some(member => member.name.toLocaleLowerCase() === selectedKey)
+            );
+            const selectedShift = selectedWorkingShift || baseShifts.get(selectedKey);
+            const firstShiftIndex = Math.max(0, shiftOrder.indexOf(selectedShift));
+            const displayShiftOrder = [
+                ...shiftOrder.slice(firstShiftIndex),
+                ...shiftOrder.slice(0, firstShiftIndex)
+            ];
+            const sortMembers = members => [...members].sort((a, b) => {
+                const aSelected = a.name.toLocaleLowerCase() === selectedKey;
+                const bSelected = b.name.toLocaleLowerCase() === selectedKey;
+                if (aSelected !== bSelected) return aSelected ? -1 : 1;
+                const rank = location => location === 'WFO' ? 0 : location === 'WFH' ? 1 : 2;
+                return rank(a.location) - rank(b.location) || a.name.localeCompare(b.name);
             });
-
-            html += `
+            const renderMember = (member, off = false) => {
+                const selected = member.name.toLocaleLowerCase() === selectedKey;
+                const location = !off && member.location;
+                const dot = off ? 'off' : location === 'WFO' ? 'office' : location === 'WFH' ? 'home' : 'unknown';
+                return `<li class="shift-person ${selected ? 'shift-person--selected' : ''}">
+                    <span class="person-dot person-dot--${dot}" aria-hidden="true"></span>
+                    <span class="person-name">${escapeRosterText(member.name)}</span>
+                    <span class="person-tags">
+                        ${member.city ? `<span class="person-city">${escapeRosterText(member.city)}</span>` : ''}
+                        ${location ? `<span class="person-location person-location--${location.toLowerCase()}">${location}</span>` : ''}
+                    </span>
+                </li>`;
+            };
+            const shiftNames = ['Morning', 'Afternoon', 'Night'];
+            const shiftColors = ['morning', 'afternoon', 'night'];
+            const panels = displayShiftOrder.map(shift => {
+                const index = shiftOrder.indexOf(shift);
+                const members = entries.find(entry => entry.shift === shift)?.members || [];
+                const off = offByShift.get(shift);
+                const isSelectedShift = shift === selectedShift;
+                const hasLocation = members.some(member => member.location);
+                const wfo = hasLocation || !members.length ? members.filter(member => member.location === 'WFO').length : '—';
+                const wfh = hasLocation || !members.length ? members.filter(member => member.location === 'WFH').length : '—';
+                return `<article class="shift-panel shift-panel--${shiftColors[index]} ${isSelectedShift ? 'shift-panel--selected' : ''}">
+                    <header class="shift-panel-header">
+                        <div><span class="shift-panel-kicker">${shiftNames[index]}</span><h2>${shift}</h2></div>
+                        ${isSelectedShift ? `<span class="shift-selected-badge">${selectedWorkingShift ? 'Your shift' : 'Your base shift'}</span>` : ''}
+                    </header>
+                    <div class="shift-panel-metrics">
+                        <span><strong>${members.length}</strong> On shift</span>
+                        <span>WFO <strong>${wfo}</strong></span>
+                        <span>WFH <strong>${wfh}</strong></span>
+                        ${['Pune', 'Noida'].map(city => {
+                            const count = members.filter(member => member.city === city).length;
+                            return members.some(member => member.city) ? `<span>${city} <strong>${count}</strong></span>` : '';
+                        }).join('')}
                     </div>
-                </div>
-            `;
-            contentDiv.innerHTML = html;
+                    <section class="shift-panel-section" aria-label="On shift">
+                        <h3>On shift</h3>
+                        ${members.length ? `<ul>${sortMembers(members).map(member => renderMember(member)).join('')}</ul>` : '<p class="shift-empty">No one scheduled</p>'}
+                    </section>
+                    <section class="shift-panel-section shift-panel-off" aria-label="Weekly off">
+                        <h3>Weekly off <span>${off.length}</span></h3>
+                        ${off.length ? `<ul>${sortMembers(off).map(member => renderMember(member, true)).join('')}</ul>` : '<p class="shift-empty">No weekly offs</p>'}
+                    </section>
+                </article>`;
+            }).join('');
+
+            const otherGroups = entries.filter(entry => !shiftOrder.includes(entry.shift) && entry.shift.toUpperCase() !== 'WO' && entry.members.length);
+            if (unassignedOff.length) otherGroups.push({ shift: 'Weekly off · shift unknown', members: unassignedOff });
+            const other = otherGroups.length ? `<section class="other-statuses">
+                <h2>Other assignments</h2>
+                <div class="other-status-grid">${otherGroups.map(entry => `<div>
+                    <h3>${escapeRosterText(entry.shift)} · ${entry.members.length}</h3>
+                    <ul>${sortMembers(entry.members).map(member => renderMember(member, true)).join('')}</ul>
+                </div>`).join('')}</div>
+            </section>` : '';
+            contentDiv.innerHTML = `<div class="daily-view">
+                <div class="shift-board">${panels}</div>
+                ${other}
+            </div>`;
         }
 
         function renderMonthlyView() {
@@ -742,6 +647,20 @@
             const getShiftLabel = shift => shortShiftLabels[shift] || shift;
             const getShiftDisplayName = shift => shiftNameLabels[shift] ? `${shiftNameLabels[shift]} · ${shift}` : shift;
             const getAssignmentLocation = assignment => assignment.location || (/^(WFO|WFH)$/i.test(assignment.shift) ? assignment.shift.toUpperCase() : null);
+            const officeStatsByMember = new Map(team.map(member => {
+                let wfo = 0, wfh = 0, unknown = 0;
+                for (const date of sortedDates) {
+                    const assignment = assignmentsByDate.get(date).get(member.key);
+                    if (!assignment) continue;
+                    if (!shiftOrder.includes(assignment.shift) && !/^(WFO|WFH)$/i.test(assignment.shift)) continue;
+                    const location = getAssignmentLocation(assignment);
+                    if (location === 'WFO') wfo++;
+                    else if (location === 'WFH') wfh++;
+                    else if (shiftOrder.includes(assignment.shift)) unknown++;
+                }
+                return [member.key, calculateOfficeAllowance(wfo, wfh, unknown)];
+            }));
+            const officeStatsNote = 'WFO % uses WFO and WFH days. WFO leave removes that day from both WFO and working days. At least one working day must remain. The allowance is unavailable when work locations are missing.';
             const availableShiftGroups = shiftGroups.filter(([shift]) => shiftOrder.includes(shift));
             const hotoAvailableShifts = shiftOrder.filter(shift => sortedDates.some(date =>
                 Array.from((assignmentsByDate.get(date) || new Map()).values()).some(assignment => assignment.shift === shift)
@@ -766,21 +685,21 @@
                 ? `${headerShiftStyle.bg} ${headerShiftStyle.border}`
                 : 'bg-slate-50 border-slate-100';
             const monthlyHeader = `
-                <section class="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                    <header class="space-y-3 border-b p-5 ${monthlyHeaderColorClass} md:flex md:items-center md:justify-between md:gap-4 md:space-y-0">
+                <section class="roster-panel mx-auto max-w-6xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <header class="monthly-header space-y-3 border-b p-5 ${monthlyHeaderColorClass} md:flex md:items-center md:justify-between md:gap-4 md:space-y-0">
                         <div>
                             <h2 class="flex flex-wrap items-center gap-2 text-lg font-bold text-slate-800">
                                 <span>${monthLabel} · Monthly Roster</span>
-                                ${monthlyViewMode === 'person' && memberBaseShift && memberBaseShift !== 'Other' ? `<span class="inline-flex items-center gap-1 rounded-lg ${memberBaseShiftStyle.bg} px-2 py-1 text-sm font-semibold ${memberBaseShiftStyle.text}">${memberBaseShiftStyle.icon} ${getShiftDisplayName(memberBaseShift)}</span>` : ''}
-                                ${monthlyViewMode === 'shiftwise' && activeShift ? `<span class="inline-flex items-center gap-1 rounded-lg ${activeShiftStyle.bg} px-2 py-1 text-sm font-semibold ${activeShiftStyle.text}">${activeShiftStyle.icon} ${getShiftDisplayName(activeShift)}</span>` : ''}
-                                ${monthlyViewMode === 'hoto' && activeHotoShift ? `<span class="inline-flex items-center gap-1 rounded-lg ${activeHotoStyle.bg} px-2 py-1 text-sm font-semibold ${activeHotoStyle.text}">${activeHotoStyle.icon} ${getShiftDisplayName(activeHotoShift)}</span>` : ''}
+                                ${monthlyViewMode === 'person' && memberBaseShift && memberBaseShift !== 'Other' ? `<span class="shift-header-label ${memberBaseShiftStyle.text}"><span class="shift-marker" aria-hidden="true"></span>${getShiftDisplayName(memberBaseShift)}</span>` : ''}
+                                ${monthlyViewMode === 'shiftwise' && activeShift ? `<span class="shift-header-label ${activeShiftStyle.text}"><span class="shift-marker" aria-hidden="true"></span>${getShiftDisplayName(activeShift)}</span>` : ''}
+                                ${monthlyViewMode === 'hoto' && activeHotoShift ? `<span class="shift-header-label ${activeHotoStyle.text}"><span class="shift-marker" aria-hidden="true"></span>${getShiftDisplayName(activeHotoShift)}</span>` : ''}
                             </h2>
                             <p class="mt-1 text-sm text-slate-500">${monthlyViewMode === 'person' ? `Individual schedule for ${selectedUser}.` : monthlyViewMode === 'shiftwise' ? `${activeShiftMembers.length} members in this shift. Your selected member is highlighted.` : activeHotoShift ? `HOTO owner for ${getShiftDisplayName(activeHotoShift)}.` : 'No working shifts are available this month.'}</p>
                         </div>
-                        <div class="flex w-full shrink-0 flex-wrap items-center gap-2 md:w-auto">
+                        <div class="monthly-controls flex w-full shrink-0 flex-wrap items-center gap-2 md:w-auto">
                             ${monthlyViewMode === 'shiftwise' ? `
                                 <label for="monthly-shift-select" class="sr-only">Select shift</label>
-                                <div class="relative w-full md:w-auto">
+                                <div class="roster-shift-select relative w-full md:w-auto">
                                     <select id="monthly-shift-select" onchange="setMonthlyShiftFilter(this.value)" class="w-full appearance-none rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-10 text-sm font-semibold text-slate-700 shadow-sm md:w-auto">
                                         ${availableShiftGroups.length ? availableShiftGroups.map(([shift]) => {
                                             return `<option value="${shift}" ${shift === activeShift ? 'selected' : ''}>${getShiftDisplayName(shift)}</option>`;
@@ -791,17 +710,17 @@
                             ` : ''}
                             ${monthlyViewMode === 'hoto' ? `
                                 <label for="hoto-shift-select" class="sr-only">Select HOTO shift</label>
-                                <div class="relative w-full md:w-auto">
+                                <div class="roster-shift-select relative w-full md:w-auto">
                                     <select id="hoto-shift-select" onchange="setHotoShiftFilter(this.value)" class="w-full appearance-none rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-10 text-sm font-semibold text-slate-700 shadow-sm md:w-auto">
                                         ${hotoAvailableShifts.length ? hotoAvailableShifts.map(shift => `<option value="${shift}" ${shift === activeHotoShift ? 'selected' : ''}>${getShiftDisplayName(shift)}</option>`).join('') : '<option value="">No shifts available</option>'}
                                     </select>
                                     <svg aria-hidden="true" class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"></path></svg>
                                 </div>
                             ` : ''}
-                            <div class="inline-flex rounded-lg bg-slate-200 p-1" role="group" aria-label="Monthly roster view">
-                                <button type="button" onclick="setMonthlyMode('person')" aria-pressed="${monthlyViewMode === 'person'}" class="rounded-md px-3 py-1.5 text-sm font-semibold transition-all ${monthlyViewMode === 'person' ? 'bg-white text-slate-800 shadow' : 'text-slate-500 hover:text-slate-700'}">Single person</button>
-                                <button type="button" onclick="setMonthlyMode('shiftwise')" aria-pressed="${monthlyViewMode === 'shiftwise'}" class="rounded-md px-3 py-1.5 text-sm font-semibold transition-all ${monthlyViewMode === 'shiftwise' ? 'bg-white text-slate-800 shadow' : 'text-slate-500 hover:text-slate-700'}">Shiftwise</button>
-                                <button type="button" onclick="setMonthlyMode('hoto')" aria-pressed="${monthlyViewMode === 'hoto'}" class="rounded-md px-3 py-1.5 text-sm font-semibold transition-all ${monthlyViewMode === 'hoto' ? 'bg-white text-slate-800 shadow' : 'text-slate-500 hover:text-slate-700'}">HOTO</button>
+                            <div class="monthly-mode-toggle inline-flex rounded-lg bg-slate-200 p-1" role="group" aria-label="Monthly roster view">
+                                <button type="button" onclick="setMonthlyMode('person')" aria-pressed="${monthlyViewMode === 'person'}" class="rounded-md px-3 py-1.5 text-sm font-semibold transition-colors ${monthlyViewMode === 'person' ? 'bg-white text-slate-800 shadow' : 'text-slate-500 hover:text-slate-700'}">Single person</button>
+                                <button type="button" onclick="setMonthlyMode('shiftwise')" aria-pressed="${monthlyViewMode === 'shiftwise'}" class="rounded-md px-3 py-1.5 text-sm font-semibold transition-colors ${monthlyViewMode === 'shiftwise' ? 'bg-white text-slate-800 shadow' : 'text-slate-500 hover:text-slate-700'}">Shiftwise</button>
+                                <button type="button" onclick="setMonthlyMode('hoto')" aria-pressed="${monthlyViewMode === 'hoto'}" class="rounded-md px-3 py-1.5 text-sm font-semibold transition-colors ${monthlyViewMode === 'hoto' ? 'bg-white text-slate-800 shadow' : 'text-slate-500 hover:text-slate-700'}">HOTO</button>
                             </div>
                         </div>
                     </header>
@@ -810,7 +729,7 @@
             if (monthlyViewMode === 'person') {
                 let calendarCells = '';
                 const firstDay = new Date(`${sortedDates[0]}T00:00:00`).getDay();
-                for (let i = 0; i < firstDay; i++) calendarCells += '<div class="min-h-[58px] bg-slate-50"></div>';
+                for (let i = 0; i < firstDay; i++) calendarCells += '<div class="calendar-empty min-h-[58px] bg-slate-50"></div>';
 
                 for (const date of sortedDates) {
                     const dateObj = new Date(`${date}T00:00:00`);
@@ -820,24 +739,24 @@
                     const style = shiftStyles[shift] || defaultStyle;
                     const location = assignment ? getAssignmentLocation(assignment) : null;
                     const locationClass = location === 'WFO' ? 'bg-green-100 text-green-700' : 'bg-purple-100 text-purple-700';
-                    const showShiftLabel = !shiftOrder.includes(shift);
-                    const showStatusBorder = !['wo', 'fh', 'f h'].includes(shift.trim().toLowerCase());
+                    const showShiftLabel = !shiftOrder.includes(shift) && !/^(WFO|WFH)$/i.test(shift);
+                    const shortStatus = ({ 'Leave': 'LV', 'Holiday': 'Hol', 'Not Scheduled': '—' })[shift] || shift;
                     const isSelectedDate = date === currentDate;
                     const cellBackground = location === 'WFO' ? 'bg-green-100' : location === 'WFH' ? 'bg-purple-100' : style.bg;
 
                     calendarCells += `
-                        <article class="${cellBackground} ${isSelectedDate ? 'ring-2 ring-inset ring-blue-400' : ''} flex min-h-[58px] flex-col p-1.5 transition duration-150 ease-out hover:brightness-95">
+                        <article class="person-day ${cellBackground} ${isSelectedDate ? 'is-current ring-2 ring-inset ring-blue-400' : ''} flex min-h-[58px] flex-col p-1.5 transition-colors" aria-label="${dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}: ${[assignment?.shift || 'Not Scheduled', location].filter(Boolean).join(', ')}">
                             <span class="mb-1 text-xs font-bold ${isSelectedDate ? 'text-blue-700' : 'text-slate-700'}">${dayNumber}</span>
                             <div class="mt-auto flex flex-col items-end gap-1">
-                                ${showShiftLabel ? `<div class="inline-flex max-w-full self-end rounded-md ${showStatusBorder ? `border ${style.border}` : ''} ${style.bg} px-1.5 py-1 text-xs font-semibold ${style.text}" title="${assignment ? assignment.shift : 'Not Scheduled'}"><span class="truncate">${style.icon} ${shift}</span></div>` : ''}
-                                ${location ? `<span class="inline-flex self-end rounded px-1.5 py-0.5 text-[11px] font-bold ${locationClass}">${location}</span>` : ''}
+                                ${showShiftLabel ? `<div class="shift-label ${shift.trim().toLowerCase() === 'wo' ? 'monthly-status-label' : ''} inline-flex max-w-full self-end ${style.bg} ${style.text}" title="${assignment ? assignment.shift : 'Not Scheduled'}"><span class="person-status-long truncate">${shift}</span><span class="person-status-short" aria-hidden="true">${shortStatus}</span></div>` : ''}
+                                ${location ? `<span class="status-label monthly-status-label inline-flex self-end ${locationClass}">${location}</span>` : ''}
                             </div>
                         </article>
                     `;
                 }
 
                 const lastDay = new Date(`${sortedDates[sortedDates.length - 1]}T00:00:00`).getDay();
-                for (let i = lastDay; i < 6; i++) calendarCells += '<div class="min-h-[58px] bg-slate-50"></div>';
+                for (let i = lastDay; i < 6; i++) calendarCells += '<div class="calendar-empty min-h-[58px] bg-slate-50"></div>';
 
                 const statusLabels = { WFO: 'WFO', WFH: 'WFH', WO: 'WO', LEAVE: 'Leave', CO: 'CO', FH: 'FH', HOLIDAY: 'Holiday' };
                 const statusClasses = {
@@ -859,41 +778,22 @@
                     if (statusLabels[status]) monthlyStatusCounts.set(status, (monthlyStatusCounts.get(status) || 0) + 1);
                 }
                 const monthlyStatusSummary = `
-                    <div class="flex flex-wrap items-center gap-2 border-t border-slate-100 px-5 py-3">
+                    <div class="monthly-status-summary flex flex-wrap items-center gap-2 border-t border-slate-100 px-5 py-3">
                         <span class="mr-1 text-sm font-semibold text-slate-600">Monthly status count</span>
                         ${Object.entries(statusLabels).filter(([status]) => monthlyStatusCounts.has(status)).map(([status, label]) => `
                             <span class="rounded-full px-2.5 py-1 text-xs font-semibold ${statusClasses[status]}">${label}<span class="mx-1 opacity-60" aria-hidden="true">|</span><strong>${monthlyStatusCounts.get(status)}</strong></span>
                         `).join('')}
+                        ${renderOfficeStats(officeStatsByMember.get(selectedUserKey) || calculateOfficeAllowance(0, 0))}
+                        <p class="office-stats-note">${officeStatsNote}</p>
                     </div>
                 `;
 
                 const personCalendar = `
-                    <div class="hidden lg:block">
-                        <div class="grid grid-cols-7 gap-px border-t border-slate-200 bg-slate-200">
-                            ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => `<div class="bg-slate-50 p-3 text-center text-xs font-bold uppercase tracking-wide text-slate-500">${day}</div>`).join('')}
+                    <div class="person-calendar">
+                        <div class="calendar-grid grid grid-cols-7 gap-px border-t border-slate-200 bg-slate-200">
+                            ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => `<div class="calendar-weekday bg-slate-50 p-3 text-center text-xs font-bold uppercase tracking-wide text-slate-500">${day}</div>`).join('')}
                             ${calendarCells}
                         </div>
-                    </div>
-                    <div class="divide-y divide-slate-100 border-t border-slate-200 lg:hidden">
-                        ${sortedDates.map(date => {
-                            const dateObj = new Date(`${date}T00:00:00`);
-                            const assignment = assignmentsByDate.get(date).get(selectedUserKey);
-                            const shift = assignment?.shift || 'Not Scheduled';
-                            const style = shiftStyles[shift] || defaultStyle;
-                            const location = assignment ? getAssignmentLocation(assignment) : null;
-                            const locationClass = location === 'WFO' ? 'bg-green-100 text-green-700' : 'bg-purple-100 text-purple-700';
-                            const showShiftLabel = !shiftOrder.includes(shift);
-                            const showStatusBorder = !['wo', 'fh', 'f h'].includes(shift.trim().toLowerCase());
-                            return `
-                                <div class="flex items-center justify-between gap-3 p-4 ${date === currentDate ? 'border-l-4 border-blue-500 bg-blue-50' : 'bg-white'}">
-                                    <div><div class="font-semibold text-slate-800">${dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</div><div class="text-xs text-slate-500">${dateObj.toLocaleDateString('en-US', { weekday: 'short' })}</div></div>
-                                    <div class="flex items-center gap-2">
-                                        ${location ? `<span class="rounded px-2 py-1 text-[10px] font-bold ${locationClass}">${location}</span>` : ''}
-                                        ${showShiftLabel ? `<span class="rounded-lg ${showStatusBorder ? `border ${style.border}` : ''} ${style.bg} px-2.5 py-1.5 text-xs font-semibold ${style.text}">${style.icon} ${shift}</span>` : ''}
-                                    </div>
-                                </div>
-                            `;
-                        }).join('')}
                     </div>
                 `;
 
@@ -955,38 +855,34 @@
 
                 const renderHotoAssignment = (shift, assignee, compact = false) => {
                     const style = shiftStyles[shift] || defaultStyle;
-                    const nameStyle = compact
-                        ? `block rounded-md ${style.bg} px-2 py-1.5 text-[13px]`
-                        : 'block text-[12px] leading-tight';
                     return `
                         <div title="${assignee ? assignee.name : 'No engineer scheduled'}">
-                            <span class="${nameStyle} whitespace-normal break-words font-semibold ${style.text}">${assignee ? assignee.name : 'No engineer scheduled'}</span>
+                            <span class="hoto-assignee ${compact ? 'hoto-assignee--compact' : ''} ${style.text}">${assignee ? assignee.name : 'No engineer scheduled'}</span>
                         </div>
                     `;
                 };
 
                 const firstDay = new Date(`${sortedDates[0]}T00:00:00`).getDay();
                 let hotoCalendarCells = '';
-                for (let i = 0; i < firstDay; i++) hotoCalendarCells += '<div class="min-h-[68px] bg-slate-50"></div>';
+                for (let i = 0; i < firstDay; i++) hotoCalendarCells += '<div class="calendar-empty hoto-day min-h-[68px] bg-slate-50"></div>';
 
                 for (const date of sortedDates) {
                     const dateObj = new Date(`${date}T00:00:00`);
                     const assignedForDay = hotoSchedule.get(date) || new Map();
+                    const dayAssignee = activeHotoShift ? assignedForDay.get(activeHotoShift) : null;
                     hotoCalendarCells += `
-                        <article class="min-h-[68px] ${activeHotoStyle.bg} p-1.5 ${date === currentDate ? 'ring-2 ring-inset ring-blue-400' : ''}">
-                            <div class="mb-1 flex items-center justify-between">
-                                <span class="text-sm font-bold ${date === currentDate ? 'text-blue-700' : 'text-slate-700'}">${dateObj.getDate()}</span>
-                                <span class="text-[10px] font-medium text-slate-500">${dateObj.toLocaleDateString('en-US', { weekday: 'short' })}</span>
+                        <article class="hoto-day min-h-[68px] ${dayAssignee ? `${activeHotoStyle.bg} is-assigned` : ''} ${date === currentDate ? 'is-current' : ''}">
+                            <div class="hoto-day-head">
+                                <span class="hoto-day-number ${date === currentDate ? 'text-blue-700' : 'text-slate-700'}">${dateObj.getDate()}</span>
+                                <span class="hoto-day-weekday">${dateObj.toLocaleDateString('en-US', { weekday: 'short' })}</span>
                             </div>
-                            <div class="space-y-1.5">
-                                ${displayedHotoShifts.map(shift => renderHotoAssignment(shift, assignedForDay.get(shift))).join('')}
-                            </div>
+                            ${activeHotoShift ? renderHotoAssignment(activeHotoShift, dayAssignee) : ''}
                         </article>
                     `;
                 }
 
                 const lastDay = new Date(`${sortedDates[sortedDates.length - 1]}T00:00:00`).getDay();
-                for (let i = lastDay; i < 6; i++) hotoCalendarCells += '<div class="min-h-[68px] bg-slate-50"></div>';
+                for (let i = lastDay; i < 6; i++) hotoCalendarCells += '<div class="calendar-empty hoto-day min-h-[68px] bg-slate-50"></div>';
 
                 const selectedShiftStyle = shiftStyles[activeHotoShift] || defaultStyle;
                 const selectedShiftMembers = activeHotoShift
@@ -994,32 +890,33 @@
                         .sort((a, b) => a.name.localeCompare(b.name))
                     : [];
                 const hotoWorkloadSummary = activeHotoShift ? `
-                    <section class="border-t border-slate-200 bg-slate-50 p-4">
+                    <section class="hoto-workload-summary border-t border-slate-200 bg-slate-50 p-4">
                         <h3 class="mb-3 text-sm font-bold text-slate-700">Monthly HOTO workload · ${getShiftDisplayName(activeHotoShift)}</h3>
-                        <div class="flex flex-wrap gap-2">
+                        <div class="hoto-workload-list flex flex-wrap gap-2">
                             ${selectedShiftMembers.map(member => `<span class="rounded-full ${selectedShiftStyle.bg} px-3 py-1.5 text-xs font-semibold ${selectedShiftStyle.text}">${member.name}<strong class="ml-2">${hotoCountsByShift.get(activeHotoShift).get(member.key) || 0}</strong></span>`).join('')}
                         </div>
                     </section>
                 ` : '';
 
                 const desktopHotoCalendar = `
-                    <div class="hidden lg:block">
-                        <div class="grid grid-cols-7 gap-px border-t border-slate-200 bg-slate-200">
-                            ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => `<div class="bg-slate-50 p-2 text-center text-xs font-bold uppercase tracking-wide text-slate-500">${day}</div>`).join('')}
+                    <div class="hoto-calendar hidden lg:block">
+                        <div class="calendar-grid grid grid-cols-7 gap-px border-t border-slate-200 bg-slate-200">
+                            ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => `<div class="calendar-weekday bg-slate-50 p-2 text-center text-xs font-bold uppercase tracking-wide text-slate-500">${day}</div>`).join('')}
                             ${hotoCalendarCells}
                         </div>
                     </div>
                 `;
 
                 const mobileHotoSchedule = `
-                    <div class="space-y-2 border-t border-slate-200 p-3 lg:hidden">
+                    <div class="hoto-mobile-schedule space-y-2 border-t border-slate-200 p-3 lg:hidden">
                         ${sortedDates.map(date => {
                             const dateObj = new Date(`${date}T00:00:00`);
                             const assignedForDay = hotoSchedule.get(date) || new Map();
+                            const dayAssignee = activeHotoShift ? assignedForDay.get(activeHotoShift) : null;
                             return `
-                                <article class="rounded-xl border border-slate-200 bg-white p-3 ${date === currentDate ? 'ring-2 ring-blue-400' : ''}">
+                                <article class="hoto-mobile-day ${dayAssignee ? `${activeHotoStyle.bg} is-assigned` : ''} ${date === currentDate ? 'is-current' : ''}">
                                     <h3 class="mb-2 text-sm font-bold text-slate-800">${dateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</h3>
-                                    <div class="space-y-2">${displayedHotoShifts.map(shift => renderHotoAssignment(shift, assignedForDay.get(shift), true)).join('')}</div>
+                                    ${activeHotoShift ? renderHotoAssignment(activeHotoShift, dayAssignee, true) : ''}
                                 </article>
                             `;
                         }).join('')}
@@ -1045,7 +942,9 @@
 
             function renderMemberCard(member, shiftStyle) {
                 const location = getAssignmentLocation(member);
-                const badge = getStatusBadge({ shift: member.shift, location });
+                const rawBadge = getStatusBadge({ shift: member.shift, location });
+                const badge = ['WFO', 'WFH'].includes(location) || member.shift === 'WO'
+                    ? rawBadge.replace('class="', 'class="monthly-status-label ') : rawBadge;
                 const isSelected = member.key === selectedUserKey;
                 const cityBadge = member.city
                     ? `<span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">${member.city}</span>`
@@ -1081,17 +980,18 @@
                         const showLocation = location && !/^(WFO|WFH)$/i.test(assignment.shift);
                         const cellBackground = location === 'WFO' ? 'bg-green-100' : location === 'WFH' ? 'bg-purple-100' : cellStyle.bg;
                         const normalizedStatus = assignment.shift.trim().toLowerCase();
-                        const showStatusBorder = !['holiday', 'wo', 'leave', 'fh', 'f h'].includes(normalizedStatus);
+                        const showStatusBorder = !['holiday', 'wo', 'leave', 'co', 'fh', 'f h'].includes(normalizedStatus);
                         return `
                             <td class="min-w-[72px] border-b border-r border-slate-200 ${cellBackground} px-1 py-1 text-center">
                                 <div class="mx-auto flex max-w-[68px] flex-col items-center gap-1" title="${title}">
-                                    ${showShiftLabel ? `<span class="w-full truncate rounded ${showStatusBorder ? `border ${cellStyle.border}` : ''} ${cellStyle.bg} px-1 py-1 text-[10px] font-bold ${cellStyle.text}">${getShiftLabel(assignment.shift)}</span>` : ''}
-                                    ${showLocation ? `<span class="rounded px-1.5 py-0.5 text-[9px] font-bold ${location === 'WFO' ? 'bg-green-100 text-green-700' : 'bg-purple-100 text-purple-700'}">${location}</span>` : ''}
+                                    ${showShiftLabel ? `<span class="${normalizedStatus === 'wo' ? 'monthly-status-label' : ''} w-full truncate rounded ${showStatusBorder ? `border ${cellStyle.border}` : ''} ${cellStyle.bg} px-1 py-1 text-[10px] font-bold ${cellStyle.text}">${getShiftLabel(assignment.shift)}</span>` : ''}
+                                    ${showLocation ? `<span class="monthly-status-label rounded px-1.5 py-0.5 text-[9px] font-bold ${location === 'WFO' ? 'bg-green-100 text-green-700' : 'bg-purple-100 text-purple-700'}">${location}</span>` : ''}
                                 </div>
                             </td>
                         `;
                     }).join('');
-                    return `<tr class="${isSelected ? 'monthly-selected-row' : 'bg-white'} hover:bg-slate-50">${nameCell}${dateCells}</tr>`;
+                    const officeCells = renderOfficeColumns(officeStatsByMember.get(member.key));
+                    return `<tr class="${isSelected ? 'monthly-selected-row' : 'bg-white'} hover:bg-slate-50">${nameCell}${dateCells}${officeCells}</tr>`;
             }).join('');
 
             const dailyShiftSummaries = sortedDates.map(date => {
@@ -1118,11 +1018,12 @@
                 <tr class="bg-slate-50 font-semibold">
                     <th scope="row" class="sticky left-0 z-10 min-w-[220px] border-b border-r border-slate-200 bg-slate-50 px-3 py-2 text-left text-[10px] uppercase tracking-wide text-slate-600">${row.label}</th>
                     ${dailyShiftSummaries.map(summary => `<td class="min-w-[72px] border-b border-r border-slate-200 px-1 py-2 text-center text-[10px] ${row.valueClass}">${summary[row.key]}</td>`).join('')}
+                    <td colspan="3" class="border-b border-r border-slate-200" aria-hidden="true"></td>
                 </tr>
             `).join('');
 
             const desktopTable = `
-                <div class="hidden max-h-[72vh] overflow-auto border-t border-slate-200 lg:block">
+                <div class="shiftwise-table-wrapper hidden max-h-[72vh] overflow-auto border-t border-slate-200 lg:block">
                     <table class="w-max min-w-full border-separate border-spacing-0 text-center text-xs">
                         <thead class="sticky top-0 z-20">
                             <tr>
@@ -1133,6 +1034,7 @@
                                     const dayNumber = dateObj.getDate();
                                     return `<th scope="col" class="sticky top-0 z-30 min-w-[72px] border-b border-r border-slate-200 bg-slate-50 px-1 py-2 ${date === currentDate ? 'text-blue-700' : 'text-slate-600'}"><span class="block text-[9px] font-semibold uppercase">${dayName}</span><span class="block font-bold">${dayNumber}</span></th>`;
                                 }).join('')}
+                                ${['WFO %', 'WFH %', 'WFO leave available'].map(label => `<th scope="col" class="attendance-heading border-b border-r border-slate-200">${label}</th>`).join('')}
                             </tr>
                         </thead>
                         <tbody>${desktopGroups}</tbody>
@@ -1161,7 +1063,7 @@
                     });
                     return `
                         <section class="${groupStyle.bg} border ${groupStyle.border} rounded-xl p-3">
-                            <h3 class="mb-2 flex items-center gap-2 text-sm font-bold ${groupStyle.text}">${groupStyle.icon} ${getShiftDisplayName(shift)}<span class="ml-auto rounded-full bg-white/90 px-2 py-0.5 text-xs text-slate-600">${members.length}</span></h3>
+                            <h3 class="mb-2 flex items-center gap-2 text-sm font-bold ${groupStyle.text}"><span class="shift-marker" aria-hidden="true"></span>${getShiftDisplayName(shift)}<span class="ml-auto rounded-full bg-white/90 px-2 py-0.5 text-xs text-slate-600">${members.length}</span></h3>
                             <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2">${orderedMembers.map(member => renderMemberCard(member, groupStyle)).join('')}</ul>
                         </section>
                     `;
@@ -1186,11 +1088,20 @@
             contentDiv.innerHTML = `
                 ${monthlyHeader}
                 ${desktopTable}
-                <div class="space-y-3 p-3 lg:hidden">${mobileDays}</div>
+                <div class="mobile-shift-days space-y-3 p-3 lg:hidden">${mobileDays}</div>
+                <section class="mobile-office-stats lg:hidden">
+                    <h3>Monthly office attendance</h3>
+                    ${[...activeShiftMembers].sort((a, b) => a.name.localeCompare(b.name)).map(member => `<div>
+                        <strong>${escapeRosterText(member.name)}</strong>
+                        ${renderOfficeStats(officeStatsByMember.get(member.key), true)}
+                    </div>`).join('')}
+                </section>
+                <p class="office-stats-note office-stats-note--panel">${officeStatsNote}</p>
             </section>
             `;
         }
 
+        updateWorkspaceNavigation();
         init();
     </script>
 </body>
