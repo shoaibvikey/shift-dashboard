@@ -530,7 +530,6 @@ details > summary::-webkit-details-marker { display: none; }
 .hoto-day.is-current { box-shadow: inset 0 0 0 2px var(--primary); }
 .hoto-day-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 7px; }
 .hoto-day-number { color: var(--ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.hoto-day-weekday { color: var(--ink-muted); font-size: 10px; }
 .hoto-assignee { display: block; color: var(--hoto-ink, var(--ink)); font-size: 12px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 .hoto-mobile-day { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 12px; }
 .hoto-mobile-day.is-assigned { background: var(--hoto-cell); }

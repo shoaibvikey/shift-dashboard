@@ -7,7 +7,7 @@
     <meta name="description" content="Team shift schedules and monthly HOTO assignments">
     <link rel="preload" href="assets/fonts/mona-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="styles.css?v=attendance-sidebar-2">
+    <link rel="stylesheet" href="styles.css?v=hoto-weekday-1">
     <script>
         try {
             const savedTheme = localStorage.getItem('shift-dashboard-theme');
@@ -923,7 +923,6 @@
                         <article class="hoto-day min-h-[68px] ${dayAssignee ? `${activeHotoStyle.bg} is-assigned` : ''} ${date === currentDate ? 'is-current' : ''}">
                             <div class="hoto-day-head">
                                 <span class="hoto-day-number ${date === currentDate ? 'text-blue-700' : 'text-slate-700'}">${dateObj.getDate()}</span>
-                                <span class="hoto-day-weekday">${dateObj.toLocaleDateString('en-US', { weekday: 'short' })}</span>
                             </div>
                             ${activeHotoShift ? renderHotoAssignment(activeHotoShift, dayAssignee) : ''}
                         </article>
