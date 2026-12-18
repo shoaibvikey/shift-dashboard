@@ -1,0 +1,984 @@
+{
+  "2027-01-01": {
+    "6 AM - 3 PM IST": [
+      "Ifat Makki | WFO | Noida",
+      "Paras Khurana | WFH | Noida",
+      "Samyak Jain | WFH | Pune"
+    ],
+    "2 PM - 11 PM IST": [
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFO | Pune",
+      "Rahul Satish Talele | WFO | Pune",
+      "Shoaib Akhtar | WFH | Noida",
+      "Thushara R | WFH | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFO | Pune",
+      "Pratik Bhikan Wagh | WFO | Pune",
+      "Sachin Gangwar | WFH | Noida"
+    ],
+    "WO": [
+      "Anmol Kumar Anil Yadav | Pune",
+      "Ashish Chourasia | Pune",
+      "Avinash Wani | Pune",
+      "Durgesh Patil | Pune",
+      "Mujahid Hussain | Noida",
+      "Rahul Sureshrao Kamdi | Pune",
+      "Samiksha Haridas Kolte | Pune",
+      "Srinaresh Yellavula | Pune",
+      "Yash Chauhan | Noida"
+    ]
+  },
+  "2027-01-02": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFH | Pune",
+      "Ifat Makki | WFO | Noida",
+      "Samyak Jain | WFH | Pune",
+      "Yash Chauhan | WFO | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFH | Pune",
+      "Samiksha Haridas Kolte | WFH | Pune",
+      "Shoaib Akhtar | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Pratik Bhikan Wagh | WFO | Pune",
+      "Rahul Sureshrao Kamdi | WFO | Pune",
+      "Sachin Gangwar | WFH | Noida",
+      "Srinaresh Yellavula | WFO | Pune"
+    ],
+    "WO": [
+      "Ashish Chourasia | Pune",
+      "Avinash Wani | Pune",
+      "Durgesh Patil | Pune",
+      "Mujahid Hussain | Noida",
+      "Niyati Saran | Noida",
+      "Om Raosaheb Sadaphal | Pune",
+      "Rahul Satish Talele | Pune",
+      "Thushara R | Noida"
+    ],
+    "Leave": [
+      "Paras Khurana | Noida"
+    ]
+  },
+  "2027-01-03": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFO | Pune",
+      "Ashish Chourasia | WFH | Pune",
+      "Avinash Wani | WFO | Pune",
+      "Ifat Makki | WFO | Noida",
+      "Samyak Jain | WFO | Pune"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFO | Pune",
+      "Nupoor Tryambak Aher | WFO | Pune",
+      "Shoaib Akhtar | WFH | Noida",
+      "Thushara R | WFH | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFO | Noida",
+      "Rahul Sureshrao Kamdi | WFO | Pune",
+      "Sachin Gangwar | WFO | Noida",
+      "Srinaresh Yellavula | WFO | Pune"
+    ],
+    "WO": [
+      "Neha Rawat | Noida",
+      "Niyati Saran | Noida",
+      "Om Raosaheb Sadaphal | Pune",
+      "Pratik Bhikan Wagh | Pune",
+      "Rahul Satish Talele | Pune",
+      "Samiksha Haridas Kolte | Pune",
+      "Yash Chauhan | Noida"
+    ],
+    "Leave": [
+      "Paras Khurana | Noida"
+    ]
+  },
+  "2027-01-04": {
+    "6 AM - 3 PM IST": [
+      "Ashish Chourasia | WFH | Pune",
+      "Avinash Wani | WFO | Pune",
+      "Ifat Makki | WFO | Noida",
+      "Samyak Jain | WFO | Pune"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFH | Pune",
+      "Neha Rawat | WFO | Noida",
+      "Rahul Satish Talele | WFH | Pune",
+      "Shoaib Akhtar | WFO | Noida",
+      "Thushara R | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFO | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Sachin Gangwar | WFO | Noida",
+      "Srinaresh Yellavula | WFH | Pune"
+    ],
+    "WO": [
+      "Anmol Kumar Anil Yadav | Pune",
+      "Nupoor Tryambak Aher | Pune",
+      "Om Raosaheb Sadaphal | Pune",
+      "Pratik Bhikan Wagh | Pune",
+      "Rahul Sureshrao Kamdi | Pune",
+      "Samiksha Haridas Kolte | Pune",
+      "Yash Chauhan | Noida"
+    ],
+    "Leave": [
+      "Paras Khurana | Noida"
+    ]
+  },
+  "2027-01-05": {
+    "6 AM - 3 PM IST": [
+      "Ashish Chourasia | WFO | Pune",
+      "Avinash Wani | WFO | Pune",
+      "Ifat Makki | WFH | Noida",
+      "Samyak Jain | WFO | Pune",
+      "Yash Chauhan | WFH | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFO | Pune",
+      "Rahul Satish Talele | WFO | Pune",
+      "Samiksha Haridas Kolte | WFO | Pune",
+      "Thushara R | WFH | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFO | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFH | Pune",
+      "Sachin Gangwar | WFO | Noida",
+      "Srinaresh Yellavula | WFH | Pune"
+    ],
+    "WO": [
+      "Anmol Kumar Anil Yadav | Pune",
+      "Neha Rawat | Noida",
+      "Nupoor Tryambak Aher | Pune",
+      "Paras Khurana | Noida",
+      "Pratik Bhikan Wagh | Pune",
+      "Rahul Sureshrao Kamdi | Pune",
+      "Shoaib Akhtar | Noida"
+    ]
+  },
+  "2027-01-06": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFH | Pune",
+      "Ashish Chourasia | WFO | Pune",
+      "Avinash Wani | WFH | Pune",
+      "Ifat Makki | WFH | Noida",
+      "Yash Chauhan | WFH | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFH | Pune",
+      "Rahul Satish Talele | WFH | Pune",
+      "Samiksha Haridas Kolte | WFH | Pune",
+      "Thushara R | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFH | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFO | Pune",
+      "Rahul Sureshrao Kamdi | WFO | Pune",
+      "Srinaresh Yellavula | WFO | Pune"
+    ],
+    "WO": [
+      "Neha Rawat | Noida",
+      "Nupoor Tryambak Aher | Pune",
+      "Paras Khurana | Noida",
+      "Pratik Bhikan Wagh | Pune",
+      "Sachin Gangwar | Noida",
+      "Samyak Jain | Pune",
+      "Shoaib Akhtar | Noida"
+    ]
+  },
+  "2027-01-07": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFH | Pune",
+      "Ashish Chourasia | WFO | Pune",
+      "Avinash Wani | WFH | Pune",
+      "Paras Khurana | WFO | Noida",
+      "Yash Chauhan | WFO | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFO | Pune",
+      "Rahul Satish Talele | WFO | Pune",
+      "Samiksha Haridas Kolte | WFO | Pune"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFO | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFH | Pune",
+      "Pratik Bhikan Wagh | WFH | Pune",
+      "Rahul Sureshrao Kamdi | WFH | Pune"
+    ],
+    "WO": [
+      "Durgesh Patil | Pune",
+      "Ifat Makki | Noida",
+      "Sachin Gangwar | Noida",
+      "Samyak Jain | Pune",
+      "Shoaib Akhtar | Noida",
+      "Srinaresh Yellavula | Pune",
+      "Thushara R | Noida"
+    ]
+  },
+  "2027-01-08": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFO | Pune",
+      "Avinash Wani | WFO | Pune",
+      "Paras Khurana | WFO | Noida",
+      "Samyak Jain | WFH | Pune",
+      "Yash Chauhan | WFO | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFH | Pune",
+      "Rahul Satish Talele | WFH | Pune",
+      "Samiksha Haridas Kolte | WFH | Pune",
+      "Shoaib Akhtar | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFO | Pune",
+      "Pratik Bhikan Wagh | WFO | Pune",
+      "Rahul Sureshrao Kamdi | WFH | Pune"
+    ],
+    "WO": [
+      "Ashish Chourasia | Pune",
+      "Durgesh Patil | Pune",
+      "Ifat Makki | Noida",
+      "Mujahid Hussain | Noida",
+      "Sachin Gangwar | Noida",
+      "Srinaresh Yellavula | Pune",
+      "Thushara R | Noida"
+    ]
+  },
+  "2027-01-09": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFO | Pune",
+      "Ifat Makki | WFH | Noida",
+      "Paras Khurana | WFO | Noida",
+      "Samyak Jain | WFH | Pune",
+      "Yash Chauhan | WFH | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFO | Pune",
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFO | Pune",
+      "Samiksha Haridas Kolte | WFO | Pune",
+      "Shoaib Akhtar | WFH | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Om Raosaheb Sadaphal | WFH | Pune",
+      "Pratik Bhikan Wagh | WFO | Pune",
+      "Rahul Sureshrao Kamdi | WFO | Pune",
+      "Srinaresh Yellavula | WFO | Pune"
+    ],
+    "WO": [
+      "Ashish Chourasia | Pune",
+      "Avinash Wani | Pune",
+      "Mujahid Hussain | Noida",
+      "Niyati Saran | Noida",
+      "Rahul Satish Talele | Pune",
+      "Sachin Gangwar | Noida",
+      "Thushara R | Noida"
+    ]
+  },
+  "2027-01-10": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFO | Pune",
+      "Ashish Chourasia | WFH | Pune",
+      "Ifat Makki | WFO | Noida",
+      "Paras Khurana | WFH | Noida",
+      "Samyak Jain | WFO | Pune"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFH | Pune",
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFH | Pune",
+      "Shoaib Akhtar | WFO | Noida",
+      "Thushara R | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFH | Noida",
+      "Pratik Bhikan Wagh | WFO | Pune",
+      "Rahul Sureshrao Kamdi | WFO | Pune",
+      "Sachin Gangwar | WFH | Noida",
+      "Srinaresh Yellavula | WFO | Pune"
+    ],
+    "WO": [
+      "Avinash Wani | Pune",
+      "Niyati Saran | Noida",
+      "Om Raosaheb Sadaphal | Pune",
+      "Rahul Satish Talele | Pune",
+      "Samiksha Haridas Kolte | Pune",
+      "Yash Chauhan | Noida"
+    ]
+  },
+  "2027-01-11": {
+    "6 AM - 3 PM IST": [
+      "Ashish Chourasia | WFH | Pune",
+      "Avinash Wani | WFO | Pune",
+      "Ifat Makki | WFO | Noida",
+      "Paras Khurana | WFH | Noida",
+      "Samyak Jain | WFO | Pune"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFO | Pune",
+      "Neha Rawat | WFO | Noida",
+      "Rahul Satish Talele | WFO | Pune",
+      "Shoaib Akhtar | WFO | Noida",
+      "Thushara R | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFO | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Pratik Bhikan Wagh | WFH | Pune",
+      "Sachin Gangwar | WFO | Noida",
+      "Srinaresh Yellavula | WFH | Pune"
+    ],
+    "WO": [
+      "Anmol Kumar Anil Yadav | Pune",
+      "Nupoor Tryambak Aher | Pune",
+      "Om Raosaheb Sadaphal | Pune",
+      "Rahul Sureshrao Kamdi | Pune",
+      "Samiksha Haridas Kolte | Pune",
+      "Yash Chauhan | Noida"
+    ]
+  },
+  "2027-01-12": {
+    "6 AM - 3 PM IST": [
+      "Ashish Chourasia | WFO | Pune",
+      "Avinash Wani | WFO | Pune",
+      "Ifat Makki | WFH | Noida",
+      "Samyak Jain | WFO | Pune",
+      "Yash Chauhan | WFH | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFH | Pune",
+      "Rahul Satish Talele | WFH | Pune",
+      "Samiksha Haridas Kolte | WFH | Pune",
+      "Shoaib Akhtar | WFO | Noida",
+      "Thushara R | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFO | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFO | Pune",
+      "Sachin Gangwar | WFO | Noida"
+    ],
+    "WO": [
+      "Anmol Kumar Anil Yadav | Pune",
+      "Neha Rawat | Noida",
+      "Nupoor Tryambak Aher | Pune",
+      "Paras Khurana | Noida",
+      "Pratik Bhikan Wagh | Pune",
+      "Rahul Sureshrao Kamdi | Pune"
+    ],
+    "Leave": [
+      "Srinaresh Yellavula | Pune"
+    ]
+  },
+  "2027-01-13": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFH | Pune",
+      "Ashish Chourasia | WFO | Pune",
+      "Avinash Wani | WFO | Pune",
+      "Ifat Makki | WFH | Noida",
+      "Yash Chauhan | WFO | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFO | Pune",
+      "Rahul Satish Talele | WFO | Pune",
+      "Samiksha Haridas Kolte | WFO | Pune",
+      "Shoaib Akhtar | WFH | Noida",
+      "Thushara R | WFH | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFO | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFH | Pune",
+      "Pratik Bhikan Wagh | WFH | Pune",
+      "Rahul Sureshrao Kamdi | WFH | Pune"
+    ],
+    "WO": [
+      "Neha Rawat | Noida",
+      "Nupoor Tryambak Aher | Pune",
+      "Paras Khurana | Noida",
+      "Sachin Gangwar | Noida",
+      "Samyak Jain | Pune"
+    ],
+    "Leave": [
+      "Srinaresh Yellavula | Pune"
+    ]
+  },
+  "2027-01-14": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFO | Pune",
+      "Ashish Chourasia | WFO | Pune",
+      "Avinash Wani | WFH | Pune",
+      "Yash Chauhan | WFO | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFH | Pune",
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFH | Pune",
+      "Rahul Satish Talele | WFH | Pune",
+      "Samiksha Haridas Kolte | WFH | Pune"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFH | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFO | Pune",
+      "Pratik Bhikan Wagh | WFO | Pune",
+      "Rahul Sureshrao Kamdi | WFO | Pune"
+    ],
+    "WO": [
+      "Ifat Makki | Noida",
+      "Paras Khurana | Noida",
+      "Sachin Gangwar | Noida",
+      "Samyak Jain | Pune",
+      "Shoaib Akhtar | Noida",
+      "Srinaresh Yellavula | Pune",
+      "Thushara R | Noida"
+    ]
+  },
+  "2027-01-15": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFO | Pune",
+      "Avinash Wani | WFH | Pune",
+      "Paras Khurana | WFO | Noida",
+      "Yash Chauhan | WFO | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFO | Pune",
+      "Rahul Satish Talele | WFO | Pune",
+      "Samiksha Haridas Kolte | WFO | Pune"
+    ],
+    "10 PM - 7 AM IST": [
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFH | Pune",
+      "Pratik Bhikan Wagh | WFH | Pune",
+      "Rahul Sureshrao Kamdi | WFH | Pune",
+      "Sachin Gangwar | WFO | Noida"
+    ],
+    "WO": [
+      "Ashish Chourasia | Pune",
+      "Durgesh Patil | Pune",
+      "Ifat Makki | Noida",
+      "Mujahid Hussain | Noida",
+      "Samyak Jain | Pune",
+      "Shoaib Akhtar | Noida",
+      "Srinaresh Yellavula | Pune",
+      "Thushara R | Noida"
+    ]
+  },
+  "2027-01-16": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFO | Pune",
+      "Ifat Makki | WFO | Noida",
+      "Paras Khurana | WFO | Noida",
+      "Samyak Jain | WFH | Pune",
+      "Yash Chauhan | WFO | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFO | Pune",
+      "Samiksha Haridas Kolte | WFO | Pune",
+      "Thushara R | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Om Raosaheb Sadaphal | WFO | Pune",
+      "Pratik Bhikan Wagh | WFO | Pune",
+      "Rahul Sureshrao Kamdi | WFO | Pune",
+      "Sachin Gangwar | WFH | Noida"
+    ],
+    "WO": [
+      "Ashish Chourasia | Pune",
+      "Avinash Wani | Pune",
+      "Durgesh Patil | Pune",
+      "Mujahid Hussain | Noida",
+      "Niyati Saran | Noida",
+      "Rahul Satish Talele | Pune",
+      "Shoaib Akhtar | Noida",
+      "Srinaresh Yellavula | Pune"
+    ]
+  },
+  "2027-01-17": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFO | Pune",
+      "Ashish Chourasia | WFH | Pune",
+      "Ifat Makki | WFH | Noida",
+      "Paras Khurana | WFH | Noida",
+      "Samyak Jain | WFO | Pune"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFO | Pune",
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFO | Pune",
+      "Shoaib Akhtar | WFO | Noida",
+      "Thushara R | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFH | Noida",
+      "Pratik Bhikan Wagh | WFO | Pune",
+      "Rahul Sureshrao Kamdi | WFO | Pune",
+      "Sachin Gangwar | WFH | Noida"
+    ],
+    "WO": [
+      "Avinash Wani | Pune",
+      "Niyati Saran | Noida",
+      "Om Raosaheb Sadaphal | Pune",
+      "Rahul Satish Talele | Pune",
+      "Samiksha Haridas Kolte | Pune",
+      "Yash Chauhan | Noida"
+    ],
+    "Leave": [
+      "Srinaresh Yellavula | Pune"
+    ]
+  },
+  "2027-01-18": {
+    "6 AM - 3 PM IST": [
+      "Ashish Chourasia | WFO | Pune",
+      "Avinash Wani | WFO | Pune",
+      "Ifat Makki | WFO | Noida",
+      "Paras Khurana | WFH | Noida",
+      "Samyak Jain | WFO | Pune"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFH | Pune",
+      "Neha Rawat | WFO | Noida",
+      "Rahul Satish Talele | WFH | Pune",
+      "Shoaib Akhtar | WFO | Noida",
+      "Thushara R | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFO | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Pratik Bhikan Wagh | WFO | Pune",
+      "Sachin Gangwar | WFO | Noida"
+    ],
+    "WO": [
+      "Anmol Kumar Anil Yadav | Pune",
+      "Nupoor Tryambak Aher | Pune",
+      "Om Raosaheb Sadaphal | Pune",
+      "Rahul Sureshrao Kamdi | Pune",
+      "Samiksha Haridas Kolte | Pune",
+      "Yash Chauhan | Noida"
+    ],
+    "Leave": [
+      "Srinaresh Yellavula | Pune"
+    ]
+  },
+  "2027-01-19": {
+    "6 AM - 3 PM IST": [
+      "Ashish Chourasia | WFO | Pune",
+      "Avinash Wani | WFO | Pune",
+      "Ifat Makki | WFO | Noida",
+      "Samyak Jain | WFO | Pune",
+      "Yash Chauhan | WFH | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFO | Pune",
+      "Rahul Satish Talele | WFO | Pune",
+      "Samiksha Haridas Kolte | WFO | Pune",
+      "Shoaib Akhtar | WFH | Noida",
+      "Thushara R | WFH | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFO | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFH | Pune",
+      "Sachin Gangwar | WFO | Noida",
+      "Srinaresh Yellavula | WFH | Pune"
+    ],
+    "WO": [
+      "Anmol Kumar Anil Yadav | Pune",
+      "Neha Rawat | Noida",
+      "Nupoor Tryambak Aher | Pune",
+      "Paras Khurana | Noida",
+      "Pratik Bhikan Wagh | Pune",
+      "Rahul Sureshrao Kamdi | Pune"
+    ]
+  },
+  "2027-01-20": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFH | Pune",
+      "Ashish Chourasia | WFO | Pune",
+      "Avinash Wani | WFO | Pune",
+      "Yash Chauhan | WFO | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFO | Pune",
+      "Nupoor Tryambak Aher | WFO | Pune",
+      "Rahul Satish Talele | WFO | Pune",
+      "Samiksha Haridas Kolte | WFO | Pune",
+      "Thushara R | WFH | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFH | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFO | Pune",
+      "Rahul Sureshrao Kamdi | WFO | Pune",
+      "Srinaresh Yellavula | WFO | Pune"
+    ],
+    "WO": [
+      "Ifat Makki | Noida",
+      "Neha Rawat | Noida",
+      "Paras Khurana | Noida",
+      "Pratik Bhikan Wagh | Pune",
+      "Sachin Gangwar | Noida",
+      "Samyak Jain | Pune",
+      "Shoaib Akhtar | Noida"
+    ]
+  },
+  "2027-01-21": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFO | Pune",
+      "Ashish Chourasia | WFO | Pune",
+      "Avinash Wani | WFH | Pune",
+      "Paras Khurana | WFO | Noida",
+      "Yash Chauhan | WFO | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFH | Pune",
+      "Nupoor Tryambak Aher | WFH | Pune",
+      "Rahul Satish Talele | WFH | Pune",
+      "Samiksha Haridas Kolte | WFH | Pune"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFH | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFO | Pune",
+      "Pratik Bhikan Wagh | WFO | Pune",
+      "Rahul Sureshrao Kamdi | WFH | Pune"
+    ],
+    "WO": [
+      "Ifat Makki | Noida",
+      "Neha Rawat | Noida",
+      "Sachin Gangwar | Noida",
+      "Samyak Jain | Pune",
+      "Shoaib Akhtar | Noida",
+      "Srinaresh Yellavula | Pune",
+      "Thushara R | Noida"
+    ]
+  },
+  "2027-01-22": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFH | Pune",
+      "Avinash Wani | WFO | Pune",
+      "Paras Khurana | WFO | Noida",
+      "Samyak Jain | WFH | Pune",
+      "Yash Chauhan | WFO | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFH | Pune",
+      "Rahul Satish Talele | WFO | Pune",
+      "Samiksha Haridas Kolte | WFO | Pune",
+      "Shoaib Akhtar | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Niyati Saran | WFH | Noida",
+      "Pratik Bhikan Wagh | WFH | Pune",
+      "Rahul Sureshrao Kamdi | WFH | Pune",
+      "Sachin Gangwar | WFO | Noida"
+    ],
+    "WO": [
+      "Ashish Chourasia | Pune",
+      "Durgesh Patil | Pune",
+      "Ifat Makki | Noida",
+      "Mujahid Hussain | Noida",
+      "Om Raosaheb Sadaphal | Pune",
+      "Srinaresh Yellavula | Pune",
+      "Thushara R | Noida"
+    ]
+  },
+  "2027-01-23": {
+    "6 AM - 3 PM IST": [
+      "Ifat Makki | WFH | Noida",
+      "Paras Khurana | WFO | Noida",
+      "Samyak Jain | WFO | Pune",
+      "Yash Chauhan | WFH | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFO | Pune",
+      "Samiksha Haridas Kolte | WFO | Pune",
+      "Shoaib Akhtar | WFH | Noida",
+      "Thushara R | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Om Raosaheb Sadaphal | WFO | Pune",
+      "Rahul Sureshrao Kamdi | WFO | Pune",
+      "Sachin Gangwar | WFH | Noida",
+      "Srinaresh Yellavula | WFO | Pune"
+    ],
+    "WO": [
+      "Anmol Kumar Anil Yadav | Pune",
+      "Ashish Chourasia | Pune",
+      "Avinash Wani | Pune",
+      "Durgesh Patil | Pune",
+      "Mujahid Hussain | Noida",
+      "Niyati Saran | Noida",
+      "Rahul Satish Talele | Pune"
+    ],
+    "Leave": [
+      "Pratik Bhikan Wagh | Pune"
+    ]
+  },
+  "2027-01-24": {
+    "6 AM - 3 PM IST": [
+      "Ashish Chourasia | WFO | Pune",
+      "Ifat Makki | WFO | Noida",
+      "Paras Khurana | WFH | Noida",
+      "Samyak Jain | WFO | Pune"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFO | Pune",
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFO | Pune",
+      "Shoaib Akhtar | WFO | Noida",
+      "Thushara R | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFO | Noida",
+      "Rahul Sureshrao Kamdi | WFH | Pune",
+      "Sachin Gangwar | WFO | Noida",
+      "Srinaresh Yellavula | WFO | Pune"
+    ],
+    "WO": [
+      "Anmol Kumar Anil Yadav | Pune",
+      "Avinash Wani | Pune",
+      "Niyati Saran | Noida",
+      "Om Raosaheb Sadaphal | Pune",
+      "Rahul Satish Talele | Pune",
+      "Samiksha Haridas Kolte | Pune",
+      "Yash Chauhan | Noida"
+    ],
+    "Leave": [
+      "Pratik Bhikan Wagh | Pune"
+    ]
+  },
+  "2027-01-25": {
+    "6 AM - 3 PM IST": [
+      "Ashish Chourasia | WFO | Pune",
+      "Avinash Wani | WFH | Pune",
+      "Ifat Makki | WFO | Noida",
+      "Samyak Jain | WFO | Pune"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFO | Pune",
+      "Neha Rawat | WFO | Noida",
+      "Rahul Satish Talele | WFO | Pune",
+      "Shoaib Akhtar | WFO | Noida",
+      "Thushara R | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFO | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Sachin Gangwar | WFO | Noida",
+      "Srinaresh Yellavula | WFH | Pune"
+    ],
+    "WO": [
+      "Anmol Kumar Anil Yadav | Pune",
+      "Nupoor Tryambak Aher | Pune",
+      "Om Raosaheb Sadaphal | Pune",
+      "Paras Khurana | Noida",
+      "Rahul Sureshrao Kamdi | Pune",
+      "Samiksha Haridas Kolte | Pune",
+      "Yash Chauhan | Noida"
+    ],
+    "Leave": [
+      "Pratik Bhikan Wagh | Pune"
+    ]
+  },
+  "2027-01-26": {
+    "6 AM - 3 PM IST": [
+      "Ashish Chourasia | WFO | Pune",
+      "Ifat Makki | WFH | Noida",
+      "Samyak Jain | WFO | Pune",
+      "Yash Chauhan | WFH | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFH | Pune",
+      "Samiksha Haridas Kolte | WFH | Pune",
+      "Shoaib Akhtar | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFO | Pune",
+      "Sachin Gangwar | WFH | Noida",
+      "Srinaresh Yellavula | WFO | Pune"
+    ],
+    "WO": [],
+    "Holiday": [
+      "Anmol Kumar Anil Yadav | Pune",
+      "Avinash Wani | Pune",
+      "Durgesh Patil | Pune",
+      "Mujahid Hussain | Noida",
+      "Paras Khurana | Noida",
+      "Pratik Bhikan Wagh | Pune",
+      "Rahul Satish Talele | Pune",
+      "Rahul Sureshrao Kamdi | Pune",
+      "Thushara R | Noida"
+    ]
+  },
+  "2027-01-27": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFH | Pune",
+      "Ashish Chourasia | WFH | Pune",
+      "Avinash Wani | WFO | Pune",
+      "Yash Chauhan | WFO | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFO | Pune",
+      "Rahul Satish Talele | WFO | Pune",
+      "Samiksha Haridas Kolte | WFO | Pune",
+      "Thushara R | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFH | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFO | Pune",
+      "Rahul Sureshrao Kamdi | WFO | Pune",
+      "Srinaresh Yellavula | WFO | Pune"
+    ],
+    "WO": [
+      "Ifat Makki | Noida",
+      "Neha Rawat | Noida",
+      "Nupoor Tryambak Aher | Pune",
+      "Paras Khurana | Noida",
+      "Pratik Bhikan Wagh | Pune",
+      "Sachin Gangwar | Noida",
+      "Samyak Jain | Pune",
+      "Shoaib Akhtar | Noida"
+    ]
+  },
+  "2027-01-28": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFH | Pune",
+      "Ashish Chourasia | WFH | Pune",
+      "Avinash Wani | WFH | Pune",
+      "Yash Chauhan | WFO | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFH | Pune",
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFH | Pune",
+      "Rahul Satish Talele | WFH | Pune",
+      "Samiksha Haridas Kolte | WFH | Pune"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFH | Noida",
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFO | Pune",
+      "Rahul Sureshrao Kamdi | WFO | Pune"
+    ],
+    "WO": [
+      "Ifat Makki | Noida",
+      "Paras Khurana | Noida",
+      "Pratik Bhikan Wagh | Pune",
+      "Sachin Gangwar | Noida",
+      "Samyak Jain | Pune",
+      "Shoaib Akhtar | Noida",
+      "Srinaresh Yellavula | Pune",
+      "Thushara R | Noida"
+    ]
+  },
+  "2027-01-29": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFO | Pune",
+      "Avinash Wani | WFH | Pune",
+      "Paras Khurana | WFO | Noida",
+      "Yash Chauhan | WFO | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFO | Pune",
+      "Rahul Satish Talele | WFO | Pune",
+      "Samiksha Haridas Kolte | WFO | Pune",
+      "Shoaib Akhtar | WFO | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Niyati Saran | WFH | Noida",
+      "Om Raosaheb Sadaphal | WFH | Pune",
+      "Pratik Bhikan Wagh | WFH | Pune",
+      "Rahul Sureshrao Kamdi | WFH | Pune",
+      "Sachin Gangwar | WFO | Noida"
+    ],
+    "WO": [
+      "Ashish Chourasia | Pune",
+      "Durgesh Patil | Pune",
+      "Ifat Makki | Noida",
+      "Mujahid Hussain | Noida",
+      "Samyak Jain | Pune",
+      "Srinaresh Yellavula | Pune",
+      "Thushara R | Noida"
+    ]
+  },
+  "2027-01-30": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFO | Pune",
+      "Ifat Makki | WFO | Noida",
+      "Paras Khurana | WFO | Noida",
+      "Samyak Jain | WFH | Pune",
+      "Yash Chauhan | WFH | Noida"
+    ],
+    "2 PM - 11 PM IST": [
+      "Nupoor Tryambak Aher | WFO | Pune",
+      "Samiksha Haridas Kolte | WFO | Pune",
+      "Shoaib Akhtar | WFH | Noida",
+      "Thushara R | WFH | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Om Raosaheb Sadaphal | WFO | Pune",
+      "Pratik Bhikan Wagh | WFO | Pune",
+      "Sachin Gangwar | WFH | Noida",
+      "Srinaresh Yellavula | WFO | Pune"
+    ],
+    "WO": [
+      "Ashish Chourasia | Pune",
+      "Avinash Wani | Pune",
+      "Durgesh Patil | Pune",
+      "Mujahid Hussain | Noida",
+      "Neha Rawat | Noida",
+      "Niyati Saran | Noida",
+      "Rahul Satish Talele | Pune",
+      "Rahul Sureshrao Kamdi | Pune"
+    ]
+  },
+  "2027-01-31": {
+    "6 AM - 3 PM IST": [
+      "Anmol Kumar Anil Yadav | WFO | Pune",
+      "Ashish Chourasia | WFH | Pune",
+      "Ifat Makki | WFO | Noida",
+      "Paras Khurana | WFO | Noida",
+      "Samyak Jain | WFH | Pune"
+    ],
+    "2 PM - 11 PM IST": [
+      "Durgesh Patil | WFO | Pune",
+      "Neha Rawat | WFO | Noida",
+      "Nupoor Tryambak Aher | WFO | Pune",
+      "Shoaib Akhtar | WFH | Noida",
+      "Thushara R | WFH | Noida"
+    ],
+    "10 PM - 7 AM IST": [
+      "Mujahid Hussain | WFO | Noida",
+      "Om Raosaheb Sadaphal | WFH | Pune",
+      "Sachin Gangwar | WFO | Noida",
+      "Srinaresh Yellavula | WFH | Pune"
+    ],
+    "WO": [
+      "Avinash Wani | Pune",
+      "Niyati Saran | Noida",
+      "Pratik Bhikan Wagh | Pune",
+      "Rahul Satish Talele | Pune",
+      "Rahul Sureshrao Kamdi | Pune",
+      "Samiksha Haridas Kolte | Pune",
+      "Yash Chauhan | Noida"
+    ]
+  }
+}\n
