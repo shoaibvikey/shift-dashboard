@@ -7,7 +7,7 @@
     <meta name="description" content="Team shift schedules and monthly HOTO assignments">
     <link rel="preload" href="assets/fonts/mona-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="styles.css?v=mobile-cell-padding-2">
+    <link rel="stylesheet" href="styles.css?v=attendance-sidebar-2">
     <script>
         try {
             const savedTheme = localStorage.getItem('shift-dashboard-theme');
@@ -21,12 +21,6 @@
 <body class="app-body text-slate-800">
     <div class="app-shell">
         <aside class="workspace-rail" aria-label="Workspace navigation">
-            <div class="rail-logo" aria-label="ShiftTracker">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                    <rect x="3" y="5" width="18" height="16" rx="3"/>
-                    <path d="M7 3v4m10-4v4M3 10h18m-13 4h3m3 0h3m-9 3h3" stroke-linecap="round"/>
-                </svg>
-            </div>
             <nav class="rail-nav" aria-label="Roster views">
                 <button type="button" class="rail-link" data-workspace-view="daily" onclick="navigateWorkspace('daily')" title="Daily roster" aria-label="Daily roster">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h6" stroke-linecap="round"/></svg>
@@ -39,6 +33,10 @@
                 <button type="button" class="rail-link" data-workspace-view="hoto" onclick="navigateWorkspace('hoto')" title="HOTO schedule" aria-label="HOTO schedule">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     <span>HOTO</span>
+                </button>
+                <button type="button" class="rail-link rail-about" onclick="document.getElementById('about-dialog').showModal()" aria-haspopup="dialog">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5" stroke-linecap="round"/></svg>
+                    <span>About</span>
                 </button>
             </nav>
         </aside>
@@ -97,6 +95,47 @@
 
         </div>
     </div>
+
+    <dialog id="about-dialog" aria-labelledby="about-title">
+        <div class="about-header">
+            <h2 id="about-title">About ShiftTracker</h2>
+            <form method="dialog"><button type="submit" class="about-close" aria-label="Close About">×</button></form>
+        </div>
+        <div class="about-content">
+            <section>
+                <h3>Features</h3>
+                <ul>
+                    <li><strong>Daily</strong> shows people grouped by shift and weekly off.</li>
+                    <li><strong>Monthly</strong> offers a single-person calendar and a shiftwise roster with daily totals and attendance figures.</li>
+                    <li><strong>HOTO</strong> shows the assigned handover owner for each date and shift.</li>
+                    <li><strong>Theme</strong> switches between light and dark mode.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>How to use</h3>
+                <ol>
+                    <li>Select a team member and choose Daily, Monthly or HOTO in the navigation.</li>
+                    <li>Choose a date or month using the picker. In Monthly, switch between Single person, Shiftwise and HOTO.</li>
+                    <li>In Shiftwise or HOTO, choose a shift from the dropdown. On mobile, tap a HOTO date to see its owner.</li>
+                </ol>
+            </section>
+            <section>
+                <h3>Terminology</h3>
+                <dl>
+                    <dt>WFO</dt><dd>Work from office.</dd>
+                    <dt>WFH</dt><dd>Work from home.</dd>
+                    <dt>WO</dt><dd>Weekly off.</dd>
+                    <dt>CO</dt><dd>Compensatory off.</dd>
+                    <dt>FH</dt><dd>Fixed holiday, as marked in the roster.</dd>
+                    <dt>Leave / Holiday</dt><dd>Leave or a holiday recorded in the roster.</dd>
+                    <dt>HOTO</dt><dd>Handover and takeover. Owners are selected from engineers working the chosen shift.</dd>
+                    <dt>WFO %</dt><dd>WFO days divided by WFO plus WFH days, multiplied by 100.</dd>
+                    <dt>WFH %</dt><dd>WFH days divided by WFO plus WFH days, multiplied by 100.</dd>
+                    <dt>WFO leave available</dt><dd>Estimated WFO days that can be taken as leave while keeping WFO at or above 60%. The calculation removes each leave day from both WFO and working days. Missing location tags make the estimate unavailable.</dd>
+                </dl>
+            </section>
+        </div>
+    </dialog>
 
     <script>
         let selectedUser = "Shoaib Akhtar"; 
@@ -446,13 +485,24 @@
             return { wfo, wfh, unknown, percent, belowTarget, maxLeave };
         }
 
+        function selectMobileHotoDay(button) {
+            const calendar = button.closest('.hoto-mobile-schedule');
+            calendar.querySelectorAll('.hoto-mobile-cell').forEach(cell => {
+                cell.setAttribute('aria-pressed', String(cell === button));
+            });
+            calendar.querySelector('.hoto-mobile-detail-date').textContent = button.dataset.dateLabel;
+            calendar.querySelector('.hoto-mobile-detail-owner').textContent = button.dataset.owner;
+        }
+
         function renderOfficeStats(stats, compact = false) {
             const percent = stats.percent === null ? 'N/A' : `${Number(stats.percent.toFixed(1))}%`;
+            const homePercent = stats.wfo + stats.wfh ? `${Number((100 * stats.wfh / (stats.wfo + stats.wfh)).toFixed(1))}%` : 'N/A';
             const leave = stats.maxLeave === null ? 'N/A' : `${stats.maxLeave} ${stats.maxLeave === 1 ? 'day' : 'days'}`;
             const warning = stats.unknown ? 'Work location missing on some days' : stats.belowTarget ? 'Below 60% target' : '';
             return `<div class="office-stats ${compact ? 'office-stats--compact' : ''}">
-                <span class="office-stat ${stats.belowTarget && !stats.unknown ? 'office-stat--warning' : ''}">WFO %${stats.unknown ? ' (tagged)' : ''} <strong>${percent}</strong></span>
-                <span class="office-stat">WFO leave available <strong>${leave}</strong></span>
+                <span class="office-stat ${stats.belowTarget && !stats.unknown ? 'office-stat--warning' : ''}">WFO %${stats.unknown ? ' (tagged)' : ''} <span aria-hidden="true">|</span> <strong>${percent}</strong></span>
+                <span class="office-stat">WFH % <span aria-hidden="true">|</span> <strong>${homePercent}</strong></span>
+                <span class="office-stat">WFO leave available <span aria-hidden="true">|</span> <strong>${leave}</strong></span>
                 ${warning ? `<span class="office-stat-warning">${warning}</span>` : ''}
             </div>`;
         }
@@ -464,11 +514,11 @@
             const warning = stats.unknown ? 'Missing work locations' : stats.belowTarget ? 'Below 60% target' : '';
             const cellClass = 'attendance-value border-b border-r border-slate-200';
             return `<td class="${cellClass}">
-                        <strong class="${stats.belowTarget && !stats.unknown ? 'attendance-warning' : 'attendance-wfo'}">${formatPercent(stats.wfo)}</strong>
+                        <span>WFO % <span aria-hidden="true">|</span> <strong class="${stats.belowTarget && !stats.unknown ? 'attendance-warning' : 'attendance-wfo'}">${formatPercent(stats.wfo)}</strong></span>
                         ${warning ? `<small class="attendance-warning">${warning}</small>` : ''}
                     </td>
-                    <td class="${cellClass}"><strong class="attendance-wfh">${formatPercent(stats.wfh)}</strong></td>
-                    <td class="${cellClass}"><strong>${leave}</strong></td>`;
+                    <td class="${cellClass}"><span>WFH % <span aria-hidden="true">|</span> <strong class="attendance-wfh">${formatPercent(stats.wfh)}</strong></span></td>
+                    <td class="${cellClass}"><span>WFO leave available <span aria-hidden="true">|</span> <strong>${leave}</strong></span></td>`;
         }
 
         function renderDailyView() {
@@ -784,7 +834,6 @@
                             <span class="rounded-full px-2.5 py-1 text-xs font-semibold ${statusClasses[status]}">${label}<span class="mx-1 opacity-60" aria-hidden="true">|</span><strong>${monthlyStatusCounts.get(status)}</strong></span>
                         `).join('')}
                         ${renderOfficeStats(officeStatsByMember.get(selectedUserKey) || calculateOfficeAllowance(0, 0))}
-                        <p class="office-stats-note">${officeStatsNote}</p>
                     </div>
                 `;
 
@@ -907,19 +956,35 @@
                     </div>
                 `;
 
+                const mobileSelectedDate = sortedDates.includes(currentDate) ? currentDate : sortedDates[0];
+                const mobileSelectedOwner = hotoSchedule.get(mobileSelectedDate)?.get(activeHotoShift);
+                const mobileHotoName = member => member?.name?.trim().split(/\s+/)[0] || 'No engineer scheduled';
+                const formatHotoDate = date => new Date(`${date}T00:00:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
                 const mobileHotoSchedule = `
-                    <div class="hoto-mobile-schedule space-y-2 border-t border-slate-200 p-3 lg:hidden">
+                    <div class="hoto-mobile-schedule lg:hidden">
+                        <div class="calendar-grid" aria-label="HOTO calendar">
+                            ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => `<div class="calendar-weekday">${day}</div>`).join('')}
+                            ${Array.from({ length: firstDay }, () => '<div class="hoto-mobile-empty" aria-hidden="true"></div>').join('')}
                         ${sortedDates.map(date => {
                             const dateObj = new Date(`${date}T00:00:00`);
                             const assignedForDay = hotoSchedule.get(date) || new Map();
                             const dayAssignee = activeHotoShift ? assignedForDay.get(activeHotoShift) : null;
+                            const owner = mobileHotoName(dayAssignee);
                             return `
-                                <article class="hoto-mobile-day ${dayAssignee ? `${activeHotoStyle.bg} is-assigned` : ''} ${date === currentDate ? 'is-current' : ''}">
-                                    <h3 class="mb-2 text-sm font-bold text-slate-800">${dateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</h3>
-                                    ${activeHotoShift ? renderHotoAssignment(activeHotoShift, dayAssignee, true) : ''}
-                                </article>
+                                <button type="button" class="hoto-mobile-cell ${dayAssignee ? `${activeHotoStyle.bg} is-assigned` : ''} ${date === currentDate ? 'is-current' : ''}"
+                                    aria-pressed="${date === mobileSelectedDate}" aria-label="${escapeRosterText(formatHotoDate(date) + ': ' + owner)}"
+                                    data-date-label="${escapeRosterText(formatHotoDate(date))}" data-owner="${escapeRosterText(owner)}" onclick="selectMobileHotoDay(this)">
+                                    <span class="hoto-day-number">${dateObj.getDate()}</span>
+                                    <span class="hoto-mobile-owner">${escapeRosterText(dayAssignee ? owner : '—')}</span>
+                                </button>
                             `;
                         }).join('')}
+                            ${Array.from({ length: 6 - lastDay }, () => '<div class="hoto-mobile-empty" aria-hidden="true"></div>').join('')}
+                        </div>
+                        <div class="hoto-mobile-detail" aria-live="polite">
+                            <span class="hoto-mobile-detail-date">${formatHotoDate(mobileSelectedDate)}</span>
+                            <strong class="hoto-mobile-detail-owner">${escapeRosterText(mobileHotoName(mobileSelectedOwner))}</strong>
+                        </div>
                     </div>
                 `;
 
@@ -1034,7 +1099,7 @@
                                     const dayNumber = dateObj.getDate();
                                     return `<th scope="col" class="sticky top-0 z-30 min-w-[72px] border-b border-r border-slate-200 bg-slate-50 px-1 py-2 ${date === currentDate ? 'text-blue-700' : 'text-slate-600'}"><span class="block text-[9px] font-semibold uppercase">${dayName}</span><span class="block font-bold">${dayNumber}</span></th>`;
                                 }).join('')}
-                                ${['WFO %', 'WFH %', 'WFO leave available'].map(label => `<th scope="col" class="attendance-heading border-b border-r border-slate-200">${label}</th>`).join('')}
+                                <th scope="colgroup" colspan="3" class="attendance-heading border-b border-r border-slate-200">Monthly attendance</th>
                             </tr>
                         </thead>
                         <tbody>${desktopGroups}</tbody>

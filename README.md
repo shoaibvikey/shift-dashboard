@@ -8,7 +8,8 @@ ShiftTracker is a static, serverless team roster dashboard for viewing daily and
 - **Monthly roster:** Switch between a selected member’s calendar and the team’s shiftwise schedule. Shiftwise mode shows one selectable shift at a time and defaults to the selected member’s most common shift for the month.
 - **Monthly HOTO schedule:** Select one shift at a time; it defaults to the selected team member’s most common shift for the month. Each date is assigned to an engineer rostered to work that shift (WFO or WFH), balancing HOTO counts across eligible engineers. Monthly totals for the selected shift are shown below the calendar.
 - **Daily shiftwise totals:** The team table includes per-day totals for on-shift members, Pune, Noida, WFH, and WFO. The selected member’s row is highlighted.
-- **Status summaries:** The individual monthly view shows counts for statuses such as WFO, WFH, WO, FH, leave, holidays, and CO. Monthly views also show WFO percentage and the number of WFO days that could be taken as leave while retaining a 60% target.
+- **Status summaries:** The individual monthly view shows counts for statuses such as WFO, WFH, WO, FH, leave, holidays, and CO. Single person and Shiftwise show WFO and WFH percentages and the number of WFO days that could be taken as leave while retaining a 60% target.
+- **About:** Open About in the navigation for features, usage instructions, and terminology.
 - **Responsive layout:** The header controls fit on one row on mobile. The monthly calendar adapts to smaller screens; the shiftwise table can be scrolled horizontally to reach every date.
 - **Light and dark themes:** The initial theme follows the device preference. The theme button switches themes, and the choice is saved in the current browser.
 - **Roster cleanup and sorting:** Names are normalized (including removal of `(Self Commute)`), and shift groups are ordered chronologically, followed by non-working statuses.
@@ -37,16 +38,6 @@ shift-dashboard/
 ```
 
 Add future months to the matching year folder, for example `2027/Jan.json`. The dashboard uses the selected date or month to fetch the matching file.
-
-## Run locally
-
-Serve the repository over HTTP so the browser can fetch the JSON files:
-
-```sh
-python3 -m http.server 8000
-```
-
-Then open [http://localhost:8000/](http://localhost:8000/) in a browser. Opening `index.html` directly as a `file://` URL may prevent roster data from loading.
 
 ## Roster JSON format
 
