@@ -7,7 +7,7 @@
     <meta name="description" content="Team shift schedules and monthly HOTO assignments">
     <link rel="preload" href="assets/fonts/mona-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="styles.css?v=hoto-weekday-1">
+    <link rel="stylesheet" href="styles.css?v=shiftwise-attendance-2">
     <script>
         try {
             const savedTheme = localStorage.getItem('shift-dashboard-theme');
@@ -514,11 +514,11 @@
             const warning = stats.unknown ? 'Missing work locations' : stats.belowTarget ? 'Below 60% target' : '';
             const cellClass = 'attendance-value border-b border-r border-slate-200';
             return `<td class="${cellClass}">
-                        <span>WFO % <span aria-hidden="true">|</span> <strong class="${stats.belowTarget && !stats.unknown ? 'attendance-warning' : 'attendance-wfo'}">${formatPercent(stats.wfo)}</strong></span>
+                        <strong class="${stats.belowTarget && !stats.unknown ? 'attendance-warning' : 'attendance-wfo'}">${formatPercent(stats.wfo)}</strong>
                         ${warning ? `<small class="attendance-warning">${warning}</small>` : ''}
                     </td>
-                    <td class="${cellClass}"><span>WFH % <span aria-hidden="true">|</span> <strong class="attendance-wfh">${formatPercent(stats.wfh)}</strong></span></td>
-                    <td class="${cellClass}"><span>WFO leave available <span aria-hidden="true">|</span> <strong>${leave}</strong></span></td>`;
+                    <td class="${cellClass}"><strong class="attendance-wfh">${formatPercent(stats.wfh)}</strong></td>
+                    <td class="${cellClass}"><strong>${leave}</strong></td>`;
         }
 
         function renderDailyView() {
@@ -1091,14 +1091,17 @@
                     <table class="w-max min-w-full border-separate border-spacing-0 text-center text-xs">
                         <thead class="sticky top-0 z-20">
                             <tr>
-                                <th scope="col" class="sticky left-0 top-0 z-40 min-w-[220px] border-b border-r border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs font-bold uppercase tracking-wide text-slate-500">Team member</th>
+                                <th scope="col" rowspan="2" class="sticky left-0 top-0 z-40 min-w-[220px] border-b border-r border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs font-bold uppercase tracking-wide text-slate-500">Team member</th>
                                 ${sortedDates.map(date => {
                                     const dateObj = new Date(`${date}T00:00:00`);
                                     const dayName = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
                                     const dayNumber = dateObj.getDate();
-                                    return `<th scope="col" class="sticky top-0 z-30 min-w-[72px] border-b border-r border-slate-200 bg-slate-50 px-1 py-2 ${date === currentDate ? 'text-blue-700' : 'text-slate-600'}"><span class="block text-[9px] font-semibold uppercase">${dayName}</span><span class="block font-bold">${dayNumber}</span></th>`;
+                                    return `<th scope="col" rowspan="2" class="sticky top-0 z-30 min-w-[72px] border-b border-r border-slate-200 bg-slate-50 px-1 py-2 ${date === currentDate ? 'text-blue-700' : 'text-slate-600'}"><span class="block text-[9px] font-semibold uppercase">${dayName}</span><span class="block font-bold">${dayNumber}</span></th>`;
                                 }).join('')}
                                 <th scope="colgroup" colspan="3" class="attendance-heading border-b border-r border-slate-200">Monthly attendance</th>
+                            </tr>
+                            <tr>
+                                ${['WFO %', 'WFH %', 'WFO leave available'].map(label => `<th scope="col" class="attendance-subheading border-b border-r border-slate-200">${label}</th>`).join('')}
                             </tr>
                         </thead>
                         <tbody>${desktopGroups}</tbody>

@@ -1069,6 +1069,20 @@ body { padding: 0; }
     white-space: nowrap;
 }
 .attendance-heading { text-transform: uppercase; letter-spacing: .04em; }
+.attendance-heading {
+    background: var(--primary-soft) !important;
+    color: var(--primary-ink) !important;
+    font-size: 11px;
+}
+.attendance-subheading {
+    min-width: 76px;
+    padding: 7px 10px;
+    background: var(--surface-soft) !important;
+    color: var(--ink-secondary) !important;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+}
 .attendance-heading:last-child,
 .attendance-value:last-child { min-width: 145px; }
 .attendance-value { color: var(--ink); font-variant-numeric: tabular-nums; }
